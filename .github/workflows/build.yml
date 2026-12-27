@@ -45,8 +45,19 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          grep -nE "^e: |error:|Error:|FAILED|What went wrong|Execution failed|CMake Error|ld.lld|undefined reference|Could not (resolve|find)|Duplicate|AAPT|Caused by" build.log | head -45 | while IFS= read -r l; do echo "::error::${l:0:900}"; done
-          echo "---- tail ----"; tail -n 60 build.log
+          python3 - <<'PY'
+          import re
+          lines = open('build.log', errors='replace').read().splitlines()
+          out = []
+          for i, l in enumerate(lines):
+              if 'What went wrong' in l:
+                  out += lines[i:i + 40]; break
+          kt = [l for l in lines if l.startswith('e: ') or 'error:' in l or 'CMake Error' in l or 'undefined reference' in l or 'AAPT' in l]
+          out += ['--- compiler errors ---'] + kt[:60]
+          msg = '\n'.join(out)[:6000]
+          msg = msg.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=Gradle::' + msg)
+          PY
 
       - uses: actions/upload-artifact@v4
         if: always()
