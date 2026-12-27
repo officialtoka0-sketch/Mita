@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Mita ai</string>
+    <string name="a11y_description">Lets Mita read on-screen text and perform actions you ask for (back, home, open app, tap by text). Used only if you enable phone control in Mita settings.</string>
+</resources>

@@ -1,0 +1,202 @@
+package com.mita.ai.avatar
+
+import android.content.Context
+import android.util.Log
+import android.view.Choreographer
+import android.view.Surface
+import android.view.TextureView
+import com.google.android.filament.*
+import com.google.android.filament.android.UiHelper
+import com.google.android.filament.gltfio.AssetLoader
+import com.google.android.filament.gltfio.FilamentAsset
+import com.google.android.filament.gltfio.ResourceLoader
+import com.google.android.filament.gltfio.UbershaderProvider
+import kotlinx.coroutines.flow.MutableStateFlow
+import java.io.File
+import java.nio.ByteBuffer
+import kotlin.math.tan
+
+/**
+ * Filament renderer for the avatar. One engine for the whole process; the output surface can be moved between the
+ * in-app view and the overlay window (attach / detach). Must be used from the main thread.
+ */
+object AvatarEngine {
+    private const val TAG = "AvatarEngine"
+    private var engine: Engine? = null
+    private lateinit var renderer: Renderer
+    private lateinit var scene: Scene
+    private lateinit var view: View
+    private lateinit var camera: Camera
+    private var cameraEntity = 0
+    private var sun = 0
+    private var fill = 0
+    private var ibl: IndirectLight? = null
+    private lateinit var assetLoader: AssetLoader
+    private lateinit var resourceLoader: ResourceLoader
+    private var asset: FilamentAsset? = null
+    private var rig: AvatarRig? = null
+    private var morph: MorphRig? = null
+    private var rootRest = M4.identity()
+    private var center = FloatArray(3); private var half = FloatArray(3)
+
+    private var uiHelper: UiHelper? = null
+    private var swapChain: SwapChain? = null
+    private var textureView: TextureView? = null
+    private var running = false
+    private var lastNanos = 0L
+    private var vw = 1; private var vh = 1
+
+    val loaded = MutableStateFlow(false)
+    val report = MutableStateFlow("")
+    /** width / height of the model, used to size the overlay window. */
+    @Volatile var aspect = 0.55f; private set
+
+    private fun ensure() {
+        if (engine != null) return
+        val e = Engine.create()
+        engine = e
+        renderer = e.createRenderer()
+        scene = e.createScene()
+        view = e.createView()
+        cameraEntity = EntityManager.get().create()
+        camera = e.createCamera(cameraEntity)
+        view.scene = scene; view.camera = camera
+        view.blendMode = View.BlendMode.TRANSLUCENT
+        renderer.clearOptions = Renderer.ClearOptions().apply { clear = true }
+        scene.skybox = null
+
+        sun = EntityManager.get().create()
+        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(1f, 0.98f, 0.95f).intensity(110_000f).direction(0.3f, -0.5f, -1f).castShadows(false).build(e, sun)
+        scene.addEntity(sun)
+        fill = EntityManager.get().create()
+        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(0.8f, 0.85f, 1f).intensity(35_000f).direction(-0.6f, -0.2f, -0.7f).castShadows(false).build(e, fill)
+        scene.addEntity(fill)
+        ibl = IndirectLight.Builder().irradiance(1, floatArrayOf(1f, 1f, 1f)).intensity(30_000f).build(e)
+        scene.indirectLight = ibl
+
+        assetLoader = AssetLoader(e, UbershaderProvider(e), EntityManager.get())
+        resourceLoader = ResourceLoader(e)
+    }
+
+    /** Loads (or reloads) the GLB. Blocks the main thread for a moment: show a progress indicator first. */
+    fun loadGlb(file: File): Boolean {
+        ensure()
+        val e = engine!!
+        return try {
+            unload()
+            val bytes = file.readBytes()
+            val buf = ByteBuffer.allocateDirect(bytes.size).put(bytes); buf.flip()
+            val a = assetLoader.createAsset(buf) ?: error("Filament could not parse the GLB")
+            resourceLoader.loadResources(a)
+            a.releaseSourceData()
+            scene.addEntities(a.entities)
+            asset = a
+            val bb = a.boundingBox
+            center = bb.center.copyOf(); half = bb.halfExtent.copyOf()
+            aspect = (half[0].coerceAtLeast(half[2]) * 2f * 1.15f) / (half[1] * 2f * 1.08f)
+            aspect = aspect.coerceIn(0.35f, 1.2f)
+            rootRest = FloatArray(16).also { e.transformManager.getTransform(e.transformManager.getInstance(a.root), it) }
+            rig = AvatarRig(e, a)
+            morph = MorphRig(e, a, bytes)
+            report.value = "Model: ${"%.2f".format(half[1] * 2)} units tall\n" + rig!!.report + morph!!.report
+            Log.i(TAG, report.value)
+            updateCamera()
+            loaded.value = true
+            true
+        } catch (t: Throwable) {
+            Log.e(TAG, "loadGlb failed", t)
+            report.value = "Load failed: ${t.message}"
+            loaded.value = false
+            false
+        }
+    }
+
+    private fun unload() {
+        val a = asset ?: return
+        scene.removeEntities(a.entities)
+        assetLoader.destroyAsset(a)
+        asset = null; rig = null; morph = null; loaded.value = false
+    }
+
+    private fun updateCamera() {
+        if (engine == null) return
+        val fov = 30.0
+        val halfH = half[1] * 1.08f
+        val halfW = half[0].coerceAtLeast(half[2]) * 1.15f
+        val a = vw.toFloat() / vh.toFloat()
+        // fit both height and width
+        val distH = halfH / tan(Math.toRadians(fov / 2)).toFloat()
+        val distW = halfW / (tan(Math.toRadians(fov / 2)).toFloat() * a)
+        val dist = maxOf(distH, distW)
+        camera.setProjection(fov, a.toDouble(), (dist * 0.05).toDouble(), (dist * 20.0).toDouble(), Camera.Fov.VERTICAL)
+        camera.lookAt(center[0].toDouble(), center[1].toDouble(), (center[2] + dist).toDouble(), center[0].toDouble(), center[1].toDouble(), center[2].toDouble(), 0.0, 1.0, 0.0)
+    }
+
+    fun attach(ctx: Context, tv: TextureView) {
+        ensure()
+        detach()
+        textureView = tv
+        val ui = UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK)
+        ui.isOpaque = false
+        ui.renderCallback = object : UiHelper.RendererCallback {
+            override fun onNativeWindowChanged(surface: Surface) {
+                swapChain?.let { engine?.destroySwapChain(it) }
+                swapChain = engine?.createSwapChain(surface, ui.swapChainFlags)
+            }
+            override fun onDetachedFromSurface() {
+                swapChain?.let { engine?.destroySwapChain(it); engine?.flushAndWait() }
+                swapChain = null
+            }
+            override fun onResized(width: Int, height: Int) {
+                vw = width.coerceAtLeast(1); vh = height.coerceAtLeast(1)
+                view.viewport = Viewport(0, 0, vw, vh)
+                updateCamera()
+            }
+        }
+        ui.attachTo(tv)
+        uiHelper = ui
+        running = true
+        Choreographer.getInstance().postFrameCallback(frameCb)
+    }
+
+    fun detach() {
+        running = false
+        Choreographer.getInstance().removeFrameCallback(frameCb)
+        uiHelper?.let { runCatching { it.detach() } }
+        uiHelper = null; textureView = null
+        swapChain?.let { engine?.destroySwapChain(it); engine?.flushAndWait() }
+        swapChain = null
+    }
+
+    val isAttached get() = textureView != null
+
+    private val frameCb = object : Choreographer.FrameCallback {
+        override fun doFrame(frameTimeNanos: Long) {
+            if (!running) return
+            Choreographer.getInstance().postFrameCallback(this)
+            val dtN = if (lastNanos == 0L) 16_000_000L else frameTimeNanos - lastNanos
+            if (dtN < 28_000_000L) return                          // ~30 fps cap saves battery
+            lastNanos = frameTimeNanos
+            val dt = (dtN / 1e9f).coerceAtMost(0.1f)
+            val e = engine ?: return
+            val ui = uiHelper
+            if (ui == null || !ui.isReadyToRender) return
+            val sc = swapChain ?: return
+            val frame = Avatar.step(dt)
+            val a = asset
+            if (a != null) {
+                rig?.apply(frame)
+                morph?.apply(frame)
+                // root: facing + scale (teleport/spin)
+                val rot = Quat.axisAngle(Vec.Y, frame.rootYaw)
+                val m = M4.mul(M4.compose(Vec.ZERO, rot, Vec(frame.rootScale, frame.rootScale, frame.rootScale)), rootRest)
+                val tm = e.transformManager
+                tm.setTransform(tm.getInstance(a.root), m)
+            }
+            if (renderer.beginFrame(sc, frameTimeNanos)) {
+                renderer.render(view)
+                renderer.endFrame()
+            }
+        }
+    }
+}
