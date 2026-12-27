@@ -41,6 +41,7 @@ import com.mita.ai.R
 import com.mita.ai.avatar.Avatar
 import com.mita.ai.avatar.AvatarAssets
 import com.mita.ai.avatar.AvatarEngine
+import com.mita.ai.core.CrashLog
 import com.mita.ai.core.Phase
 import com.mita.ai.core.Prompts
 import com.mita.ai.gesture.Gestures
@@ -77,8 +78,10 @@ fun MitaRoot(
     LaunchedEffect(Unit) {
         if (!AvatarEngine.loaded.value) {
             loadingAvatar = true; delay(150)
-            val f = withContext(Dispatchers.IO) { runCatching { AvatarAssets.ensureDefault(ctx) }.getOrNull() }
-            if (f != null) AvatarEngine.loadGlb(f)
+            try {
+                val f = withContext(Dispatchers.IO) { runCatching { AvatarAssets.ensureDefault(ctx) }.getOrNull() }
+                if (f != null) AvatarEngine.loadGlb(f)
+            } catch (t: Throwable) { AvatarEngine.error.value = t.javaClass.simpleName + ": " + (t.message ?: "") }
             loadingAvatar = false
         }
     }
@@ -125,6 +128,7 @@ fun HomeScreen(app: MitaApp, loadingAvatar: Boolean, onPickGlb: () -> Unit, onMi
     val micOn by brain.micOn.collectAsState()
     val overlay by MitaService.overlayActive.collectAsState()
     val loaded by AvatarEngine.loaded.collectAsState()
+    val avatarError by AvatarEngine.error.collectAsState()
     val reply by brain.lastReply.collectAsState()
     var showTrain by remember { mutableStateOf(false) }
     fun tr(ru: String, en: String) = if (s.isRu) ru else en
@@ -140,6 +144,7 @@ fun HomeScreen(app: MitaApp, loadingAvatar: Boolean, onPickGlb: () -> Unit, onMi
                 Text(if (sleeping) tr("спит", "sleeping") else status, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
             }
         }
+        CrashCard()
         StatsCard(app)
         Spacer(Modifier.height(8.dp))
 
@@ -155,9 +160,13 @@ fun HomeScreen(app: MitaApp, loadingAvatar: Boolean, onPickGlb: () -> Unit, onMi
                     Image(painterResource(R.drawable.mita_logo), null, Modifier.size(96.dp).clip(RoundedCornerShape(22.dp)))
                     Spacer(Modifier.height(12.dp))
                     Text(tr("Не удалось загрузить 3D-модель", "Could not load the 3D model"), fontWeight = FontWeight.SemiBold)
-                    Text(tr("Открой Настройки → Расширенные → Отчёт о модели или выбери другую GLB", "See Settings → Advanced → Model report, or pick another GLB"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(avatarError ?: tr("Открой Настройки → Расширенные → Отчёт о модели или выбери другую GLB", "See Settings → Advanced → Model report, or pick another GLB"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(10.dp))
-                    Button(onClick = onPickGlb) { Text(tr("Выбрать GLB", "Pick GLB")) }
+                    val ctxR = LocalContext.current
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { runCatching { AvatarAssets.ensureDefault(ctxR) }.getOrNull()?.let { AvatarEngine.loadGlb(it) } }) { Text(tr("Повторить", "Retry")) }
+                        OutlinedButton(onClick = onPickGlb) { Text(tr("Другая GLB", "Other GLB")) }
+                    }
                 }
                 overlay -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Filled.PictureInPicture, null, Modifier.size(48.dp))
@@ -203,6 +212,26 @@ fun HomeScreen(app: MitaApp, loadingAvatar: Boolean, onPickGlb: () -> Unit, onMi
 }
 
 @Composable
+fun CrashCard() {
+    val ctx = LocalContext.current
+    var text by remember { mutableStateOf(CrashLog.read(ctx)) }
+    val t = text ?: return
+    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        Column(Modifier.padding(10.dp)) {
+            Text("Прошлый запуск закончился ошибкой / Last run crashed", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = MaterialTheme.colorScheme.onErrorContainer)
+            Text(t.take(700), fontSize = 9.sp, lineHeight = 11.sp, color = MaterialTheme.colorScheme.onErrorContainer, maxLines = 12)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = {
+                    val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("Mita crash", t))
+                }) { Text("Копировать / Copy") }
+                TextButton(onClick = { CrashLog.clear(ctx); text = null }) { Text("Скрыть / Dismiss") }
+            }
+        }
+    }
+}
+
+@Composable
 fun ZzzOverlay() {
     val t = rememberInfiniteTransition(label = "z")
     val a by t.animateFloat(0.3f, 1f, infiniteRepeatable(tween(1400), RepeatMode.Reverse), label = "za")
@@ -214,13 +243,14 @@ fun StatsCard(app: MitaApp) {
     val st by app.stats.stats.collectAsState()
     val s = app.settings
     fun tr(ru: String, en: String) = if (s.isRu) ru else en
+    val ready = st.ramTotalMb > 0 && st.diskTotalGb > 0f
     val ramFrac = if (st.ramTotalMb > 0) st.ramUsedMb.toFloat() / st.ramTotalMb else 0f
-    val diskFrac = if (st.diskTotalGb > 0) (st.diskTotalGb - st.diskFreeGb) / st.diskTotalGb else 0f
+    val diskFreeFrac = if (st.diskTotalGb > 0) st.diskFreeGb / st.diskTotalGb else 0f
     Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 2.dp) {
         Column(Modifier.padding(12.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                Gauge(ramFrac, "RAM", "%.1f / %.1f GB".format(st.ramUsedMb / 1024f, st.ramTotalMb / 1024f))
-                Gauge(1f - diskFrac, tr("Память", "Storage"), tr("свободно %.0f ГБ", "free %.0f GB").format(st.diskFreeGb), invert = true)
+                Gauge(ramFrac, tr("ОЗУ занято", "RAM used"), if (ready) "%.1f из %.1f ГБ".format(st.ramUsedMb / 1024f, st.ramTotalMb / 1024f) else "…", ready = ready)
+                Gauge(diskFreeFrac, tr("Память свободно", "Storage free"), if (ready) tr("%.0f из %.0f ГБ", "%.0f of %.0f GB").format(st.diskFreeGb, st.diskTotalGb) else "…", invert = true, ready = ready)
             }
             Spacer(Modifier.height(6.dp))
             val temp = st.cpuTempC?.let { "%s %.0f°C".format(if (st.tempIsBattery) tr("Бат.", "Batt") else "CPU", it) } ?: "—"
@@ -230,9 +260,9 @@ fun StatsCard(app: MitaApp) {
 }
 
 @Composable
-fun Gauge(fraction: Float, title: String, sub: String, invert: Boolean = false) {
-    val f = fraction.coerceIn(0f, 1f)
-    val bad = if (invert) f < 0.15f else f > 0.85f
+fun Gauge(fraction: Float, title: String, sub: String, invert: Boolean = false, ready: Boolean = true) {
+    val f = if (ready) fraction.coerceIn(0f, 1f) else 0f
+    val bad = ready && (if (invert) f < 0.08f else f > 0.95f)
     val color = if (bad) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
     val track = MaterialTheme.colorScheme.surfaceVariant
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -242,7 +272,7 @@ fun Gauge(fraction: Float, title: String, sub: String, invert: Boolean = false) 
                 drawArc(track, 135f, 270f, false, topLeft = Offset(sw / 2, sw / 2), size = Size(size.width - sw, size.height - sw), style = Stroke(sw, cap = StrokeCap.Round))
                 drawArc(color, 135f, 270f * f, false, topLeft = Offset(sw / 2, sw / 2), size = Size(size.width - sw, size.height - sw), style = Stroke(sw, cap = StrokeCap.Round))
             }
-            Text("${(f * 100).toInt()}%", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(if (ready) "${(f * 100).toInt()}%" else "…", fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.width(8.dp))
         Column { Text(title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp); Text(sub, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }

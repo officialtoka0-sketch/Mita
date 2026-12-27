@@ -29,7 +29,8 @@ class SpeechOut(private val app: MitaApp) {
     @Synchronized
     fun load() {
         if (en != null && ru != null) return
-        piperPhonemizeInitialize(app)
+        val rc = piperPhonemizeInitialize(app)
+        if (rc != 0) android.util.Log.w("SpeechOut", "piperPhonemizeInitialize returned $rc")
         if (ru == null) {
             ru = OfflineTts(
                 assetManager = app.assets,

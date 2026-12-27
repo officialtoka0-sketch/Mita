@@ -140,7 +140,7 @@ class MitaService : Service() {
         container.setOnTouchListener(touch(container, p))
         wm.addView(container, p)
         root = container; tv = t; bubble = b; lp = p
-        AvatarEngine.attach(this, t)
+        try { AvatarEngine.attach(this, t) } catch (e: Throwable) { android.util.Log.e("MitaService", "attach failed", e) }
         overlayActive.value = true
         s.overlayOn = true
     }

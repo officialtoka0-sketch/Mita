@@ -6,7 +6,9 @@ import android.view.Choreographer
 import android.view.Surface
 import android.view.TextureView
 import com.google.android.filament.*
+import com.google.android.filament.Filament
 import com.google.android.filament.android.UiHelper
+import com.google.android.filament.gltfio.Gltfio
 import com.google.android.filament.gltfio.AssetLoader
 import com.google.android.filament.gltfio.FilamentAsset
 import com.google.android.filament.gltfio.ResourceLoader
@@ -47,12 +49,24 @@ object AvatarEngine {
     private var vw = 1; private var vh = 1
 
     val loaded = MutableStateFlow(false)
+    /** Human readable reason why the 3D view is not available (null = fine). */
+    val error = MutableStateFlow<String?>(null)
+    private var nativeReady = false
     val report = MutableStateFlow("")
     /** width / height of the model, used to size the overlay window. */
     @Volatile var aspect = 0.55f; private set
 
+    /** Filament's JNI libraries are NOT loaded automatically: without these two calls the first Engine call crashes. */
+    private fun initNative() {
+        if (nativeReady) return
+        Filament.init()
+        Gltfio.init()
+        nativeReady = true
+    }
+
     private fun ensure() {
         if (engine != null) return
+        initNative()
         val e = Engine.create()
         engine = e
         renderer = e.createRenderer()
@@ -80,9 +94,9 @@ object AvatarEngine {
 
     /** Loads (or reloads) the GLB. Blocks the main thread for a moment: show a progress indicator first. */
     fun loadGlb(file: File): Boolean {
-        ensure()
-        val e = engine!!
         return try {
+            ensure()
+            val e = engine!!
             unload()
             val bytes = file.readBytes()
             val buf = ByteBuffer.allocateDirect(bytes.size).put(bytes); buf.flip()
@@ -102,10 +116,12 @@ object AvatarEngine {
             Log.i(TAG, report.value)
             updateCamera()
             loaded.value = true
+            error.value = null
             true
         } catch (t: Throwable) {
             Log.e(TAG, "loadGlb failed", t)
             report.value = "Load failed: ${t.message}"
+            error.value = t.javaClass.simpleName + ": " + (t.message ?: "")
             loaded.value = false
             false
         }
@@ -133,7 +149,7 @@ object AvatarEngine {
     }
 
     fun attach(ctx: Context, tv: TextureView) {
-        ensure()
+        try { ensure() } catch (t: Throwable) { Log.e(TAG, "engine init failed", t); error.value = t.javaClass.simpleName + ": " + (t.message ?: ""); return }
         detach()
         textureView = tv
         val ui = UiHelper(UiHelper.ContextErrorPolicy.DONT_CHECK)
