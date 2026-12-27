@@ -52,3 +52,7 @@ dependencies {
     // Native/Java libraries kept in the repo (no JitPack / Maven lookups at build time)
     implementation(files("libs/filament-android-1.80.1.aar", "libs/gltfio-android-1.80.1.aar", "libs/piper-phonemize-1.6.1.aar"))
 }
+
+// Filament 1.80.1 AARs declare minCompileSdk 37 in their metadata although they use no API 37 (native libs);
+// AGP 8.13 supports compileSdk 36 at most, so the metadata check is switched off.
+tasks.matching { it.name.startsWith("check") && it.name.endsWith("AarMetadata") }.configureEach { enabled = false }
