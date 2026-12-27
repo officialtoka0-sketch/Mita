@@ -1,0 +1,13 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+.DS_Store
+captures/
+.cxx/
+# assembled from model_parts/ by scripts/assemble_models.sh (GitHub refuses files > 100 MB)
+app/src/main/assets/models/kokoro/model.int8.onnx
+app/src/main/assets/models/whisper/base-decoder.int8.onnx
+*.gguf
+*.blend
