@@ -26,6 +26,7 @@ import com.mita.ai.core.Phase
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val app get() = application as MitaApp
@@ -60,11 +61,39 @@ class MainActivity : ComponentActivity() {
             out.appendText("[$tag] phase=${app.brain.phase.value} status=${app.brain.status.value} micOn=${app.brain.micOn.value} avatarLoaded=${AvatarEngine.loaded.value} avatarError=${AvatarEngine.error.value} overlay=${MitaService.overlayActive.value}\n" +
                 "    reply=${app.brain.lastReply.value.take(300)}\n    stats=${app.stats.stats.value}\n    model=${app.settings.modelName} ctx=${app.settings.contextSize()} threads=${app.settings.threads()}\n")
         }
+        val tts = i.getBooleanExtra("tts", false); val mic = i.getBooleanExtra("mic", false)
+        val overlay = i.getBooleanExtra("overlay", false); val gestures = i.getStringExtra("gestures")
+        fun shot(name: String) { out.appendText("[SHOT $name]\n") }
         app.appScope.launch {
             out.writeText("debug run started\n"); delay(8000); state("after-start")
             if (model != null) { runCatching { out.appendText("model: " + app.models.onPicked(Uri.fromFile(File(model))) + "\n") }.onFailure { out.appendText("model pick failed: $it\n") } }
             if (wake) { launch(Dispatchers.Main) { MitaService.start(this@MainActivity) }; app.brain.wake(); withTimeoutOrNull(240_000) { app.brain.phase.first { it == Phase.READY || it == Phase.ERROR } }; state("after-wake") }
-            if (say != null) { app.brain.submit(say); delay(60_000); state("after-say") }
+            shot("home"); delay(4000)
+            if (overlay) {
+                launch(Dispatchers.Main) { app.settings.overlayOn = true; MitaService.start(this@MainActivity); delay(1500); MitaService.inst?.showOverlay() }
+                delay(7000); state("after-overlay"); shot("overlay"); delay(3500)
+            }
+            if (gestures != null) for (g in gestures.split(",")) {
+                com.mita.ai.avatar.Avatar.play(g); delay(1800)
+                out.appendText("gesture $g current=${com.mita.ai.avatar.Avatar.currentGesture}\n"); shot("g_$g"); delay(3500)
+            }
+            if (tts) withContext(Dispatchers.IO) {
+                for (text in listOf("Привет! Я Мита, очень рада тебя видеть.", "Hello! I am Mita, nice to meet you.")) {
+                    val t0 = System.nanoTime()
+                    try {
+                        val a = app.brain.tts.synth(text)
+                        val ms = (System.nanoTime() - t0) / 1_000_000
+                        out.appendText("tts '${text.take(16)}' -> ${a?.samples?.size} samples @${a?.sampleRate} Hz (${if (a != null) a.samples.size * 1000L / a.sampleRate else 0} ms audio) generated in $ms ms\n")
+                        if (a != null) { val p0 = System.nanoTime(); app.brain.tts.play(a) { }; out.appendText("   played in ${(System.nanoTime() - p0) / 1_000_000} ms\n") }
+                    } catch (e: Throwable) { out.appendText("tts FAILED: $e\n" + e.stackTraceToString().take(900) + "\n") }
+                }
+            }
+            if (mic) withContext(Dispatchers.IO) {
+                try { val ok = app.brain.ears.start(); out.appendText("mic start -> $ok\n"); delay(4000); app.brain.ears.stop() }
+                catch (e: Throwable) { out.appendText("mic start failed: $e\n") }
+            }
+            if (say != null) { app.brain.submit(say); delay(45_000); state("after-say") }
+            state("final"); shot("final")
             out.appendText("debug run finished\n")
         }
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs inside the Android emulator (CI). Installs the debug APK, starts it, drives the debug hook and collects evidence.
+# Runs inside the Android emulator (CI): installs the debug APK, starts it with the debug hook, takes screenshots when the app asks.
 set -u
 APK=app/build/outputs/apk/debug/app-debug.apk
 PKG=com.mita.ai
@@ -11,16 +11,24 @@ adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null || true
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow 2>/dev/null || true
 adb push stories260K.gguf /data/local/tmp/test.gguf >/dev/null 2>&1 && adb shell chmod 644 /data/local/tmp/test.gguf
 adb logcat -c
-adb shell am start -W -n $PKG/.MainActivity -a com.mita.ai.DEBUG --es model /data/local/tmp/test.gguf --ez wake true --es say "Hello Mita, how are you?" | tee $OUT/start.txt
-dump_ui() { adb shell uiautomator dump /sdcard/ui_$1.xml >/dev/null 2>&1; adb pull /sdcard/ui_$1.xml $OUT/ >/dev/null 2>&1; adb exec-out screencap -p > $OUT/screen_$1.png 2>/dev/null; }
-sleep 25; dump_ui 1
-sleep 60; dump_ui 2
-sleep 90; dump_ui 3
-adb logcat -d -t 6000 > $OUT/logcat_full.txt
-grep -E "FATAL EXCEPTION|AndroidRuntime|UnsatisfiedLinkError|SIGSEGV|signal 11|Fatal signal|ANR in" $OUT/logcat_full.txt | head -40 > $OUT/crash_lines.txt
-grep -E "MitaBrain|MitaEars|AvatarEngine|MorphRig|AvatarRig|SpeechOut|MitaService|ai_chat|AiChat|InferenceEngine|llama|sherpa|Filament|gltfio" $OUT/logcat_full.txt | tail -120 > $OUT/app_log.txt
+adb shell am start -W -n $PKG/.MainActivity -a com.mita.ai.DEBUG --es model /data/local/tmp/test.gguf --ez wake true --ez overlay true --ez tts true --ez mic true \
+   --es gestures "heart_eyes,tears_of_joy,dizzy,star_struck,wave,walk_right,tp" --es say "Hello Mita, how are you?" | tee $OUT/start.txt
+done_shots=""
+for i in $(seq 1 360); do   # up to 18 minutes
+  st=$(adb shell run-as $PKG cat files/debug_state.txt 2>/dev/null)
+  for name in $(echo "$st" | grep -o '^\[SHOT [^]]*\]' | sed 's/\[SHOT //; s/\]//'); do
+    case " $done_shots " in *" $name "*) ;; *) sleep 1; adb exec-out screencap -p > $OUT/shot_$name.png 2>/dev/null; done_shots="$done_shots $name"; echo "shot $name";; esac
+  done
+  echo "$st" | grep -q "debug run finished" && break
+  sleep 3
+done
+adb shell uiautomator dump /sdcard/ui_end.xml >/dev/null 2>&1; adb pull /sdcard/ui_end.xml $OUT/ >/dev/null 2>&1
+adb shell input keyevent KEYCODE_HOME; sleep 3; adb exec-out screencap -p > $OUT/shot_launcher.png 2>/dev/null
+adb shell dumpsys window windows 2>/dev/null | grep -iE "Window\{.*(mita|ai\.mita)" -A6 | grep -iE "Window\{|mFrame|type=|ty=|isVisible|mViewVisibility" | head -20 > $OUT/windows.txt
+adb logcat -d -t 8000 > $OUT/logcat_full.txt
+grep -E "FATAL EXCEPTION|UnsatisfiedLinkError|SIGSEGV|Fatal signal|ANR in com.mita" $OUT/logcat_full.txt | head -40 > $OUT/crash_lines.txt
+grep -E "MitaBrain|MitaEars|AvatarEngine|MorphRig|AvatarRig|SpeechOut|MitaService|ai-chat|InferenceEngine|sherpa|Filament|gltfio|PhoneActions" $OUT/logcat_full.txt | grep -vE "Choreographer" | tail -150 > $OUT/app_log.txt
 adb shell run-as $PKG cat files/debug_state.txt > $OUT/debug_state.txt 2>&1
 adb shell run-as $PKG cat files/last_crash.txt > $OUT/last_crash.txt 2>&1
-adb shell dumpsys meminfo $PKG | head -30 > $OUT/meminfo.txt 2>&1
-adb shell "pidof $PKG" > $OUT/pid.txt 2>&1
+adb shell dumpsys meminfo $PKG | head -40 > $OUT/meminfo.txt 2>&1
 echo "done"
