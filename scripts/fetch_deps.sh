@@ -23,11 +23,12 @@ fi
 
 echo "== sherpa-onnx $SHERPA_VER native libs (arm64-v8a)"
 JNI="app/src/main/jniLibs/arm64-v8a"
-if [ ! -f "$JNI/libsherpa-onnx-jni.so" ]; then
-  mkdir -p "$JNI"
+JNIX="app/src/main/jniLibs/x86_64"            # only for the emulator smoke test (WITH_X86=1)
+if [ ! -f "$JNI/libsherpa-onnx-jni.so" ] || { [ -n "${WITH_X86:-}" ] && [ ! -f "$JNIX/libsherpa-onnx-jni.so" ]; }; then
   curl -fL --retry 3 -o "$TMP/sherpa.tar.bz2" "$GH/v$SHERPA_VER/sherpa-onnx-v$SHERPA_VER-android.tar.bz2"
   tar xjf "$TMP/sherpa.tar.bz2" -C "$TMP"
-  cp "$TMP"/jniLibs/arm64-v8a/*.so "$JNI/"
+  mkdir -p "$JNI"; cp "$TMP"/jniLibs/arm64-v8a/*.so "$JNI/"
+  if [ -n "${WITH_X86:-}" ]; then mkdir -p "$JNIX"; cp "$TMP"/jniLibs/x86_64/*.so "$JNIX/"; fi
 fi
 
 [ "${1:-}" = "--no-models" ] && { echo "skip models"; exit 0; }

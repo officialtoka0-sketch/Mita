@@ -1,0 +1,90 @@
+name: Smoke test (emulator)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+
+      - name: Android SDK / NDK / CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.13113456" "cmake;3.31.6"
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk/2[0-8].* || true
+          df -h /
+
+      - name: Fetch deps (with x86_64 libs for the emulator)
+        run: WITH_X86=1 bash scripts/fetch_deps.sh
+
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+
+      - name: Build debug APK (x86_64 for the emulator)
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug -Pmita.abis=x86_64 --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Tiny test model
+        run: curl -fL -o stories260K.gguf https://huggingface.co/ggml-org/models/resolve/main/tinyllamas/stories260K.gguf || echo "no test model"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          heap-size: 576M
+          disk-size: 8192M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash scripts/smoke.sh
+
+      - name: Report
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re, glob
+          def rd(p, n=3500):
+              try: return open(p, errors='replace').read()[:n]
+              except Exception: return '(missing)'
+          o = 'smoke_out/'
+          ui = ''
+          for k in ('1', '2', '3'):
+              t = rd(o + f'ui_{k}.xml', 400000)
+              texts = re.findall(r'text="([^"]+)"', t)
+              ui += f'\n--- UI snapshot {k}: ' + ' | '.join(x for x in texts if x.strip())[:900]
+          parts = ['=== CRASH LINES ===', rd(o + 'crash_lines.txt', 2500), '=== DEBUG STATE ===', rd(o + 'debug_state.txt', 2500),
+                   '=== LAST CRASH FILE ===', rd(o + 'last_crash.txt', 1500), '=== UI ===', ui, '=== APP LOG ===', rd(o + 'app_log.txt', 4500),
+                   '=== MEMINFO ===', rd(o + 'meminfo.txt', 900), '=== INSTALL ===', rd(o + 'install.txt', 300)]
+          msg = '\n'.join(parts)[:30000]
+          msg = msg.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::warning title=Smoke report::' + msg)
+          crash = rd(o + 'crash_lines.txt', 100).strip()
+          if crash and crash != '(missing)': raise SystemExit(1)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-evidence
+          path: smoke_out/
+          if-no-files-found: ignore

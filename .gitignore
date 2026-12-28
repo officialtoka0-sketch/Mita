@@ -11,3 +11,4 @@ app/src/main/assets/models/kokoro/model.int8.onnx
 app/src/main/assets/models/whisper/base-decoder.int8.onnx
 *.gguf
 *.blend
+app/src/main/jniLibs/x86_64/

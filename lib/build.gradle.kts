@@ -16,7 +16,7 @@ android {
         consumerProguardFiles("consumer-rules.pro")
 
         ndk {
-             abiFilters += listOf("arm64-v8a")
+             abiFilters += (project.findProperty("mita.abis") as String? ?: "arm64-v8a").split(",")
         }
         externalNativeBuild {
             cmake {
