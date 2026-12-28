@@ -199,9 +199,9 @@ fun HomeScreen(app: MitaApp, loadingAvatar: Boolean, onPickGlb: () -> Unit, onMi
             if (phase == Phase.ERROR) Text(status, color = MaterialTheme.colorScheme.error, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = { showTrain = true }, Modifier.weight(1f)) { Icon(Icons.Filled.School, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(tr("Обучить ИИ", "Train AI"), fontSize = 12.sp, maxLines = 1) }
-                FilledTonalButton(onClick = { onOverlay(true) }, Modifier.weight(1f)) { Icon(Icons.Filled.PictureInPicture, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(tr("Поверх экрана", "Overlay"), fontSize = 12.sp, maxLines = 1) }
-                FilledTonalButton(onClick = { brain.sleep() }, Modifier.weight(0.7f)) { Icon(Icons.Filled.Bedtime, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(tr("Спать", "Sleep"), fontSize = 12.sp, maxLines = 1) }
+                FilledTonalButton(onClick = { showTrain = true }, Modifier.weight(1.1f), contentPadding = PaddingValues(horizontal = 8.dp)) { Icon(Icons.Filled.School, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(tr("Обучить ИИ", "Train AI"), fontSize = 11.sp, maxLines = 1, softWrap = false) }
+                FilledTonalButton(onClick = { onOverlay(true) }, Modifier.weight(1.2f), contentPadding = PaddingValues(horizontal = 8.dp)) { Icon(Icons.Filled.PictureInPicture, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(tr("Поверх экрана", "Overlay"), fontSize = 11.sp, maxLines = 1, softWrap = false) }
+                FilledTonalButton(onClick = { brain.sleep() }, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) { Icon(Icons.Filled.Bedtime, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(tr("Спать", "Sleep"), fontSize = 11.sp, maxLines = 1, softWrap = false) }
             }
             Spacer(Modifier.height(6.dp))
             InputBar(app, onMic, micOn, phase == Phase.THINKING || phase == Phase.SPEAKING)

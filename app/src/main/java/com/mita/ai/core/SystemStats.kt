@@ -61,9 +61,13 @@ class SystemStats(private val ctx: Context) {
         return Stats(total, total - avail, avail, dTotal, dFree, pss, temp, batt, pct)
     }
 
+    private var thermalBlocked = false
+
     private fun cpuTemp(): Float? {
+        if (thermalBlocked) return null
         return try {
-            val zones = File("/sys/class/thermal").listFiles { f -> f.name.startsWith("thermal_zone") } ?: return null
+            val zones = File("/sys/class/thermal").listFiles { f -> f.name.startsWith("thermal_zone") }
+            if (zones == null || zones.isEmpty()) { thermalBlocked = true; return null }
             val vals = zones.mapNotNull { z ->
                 val type = File(z, "type").takeIf { it.canRead() }?.readText()?.trim()?.lowercase() ?: return@mapNotNull null
                 if (!(type.contains("cpu") || type.contains("soc") || type.contains("tsens") || type.contains("big") || type.contains("mid"))) return@mapNotNull null
@@ -71,7 +75,7 @@ class SystemStats(private val ctx: Context) {
                 val c = if (raw > 1000f) raw / 1000f else raw
                 if (c in 10f..120f) c else null
             }
-            if (vals.isEmpty()) null else vals.max()
+            if (vals.isEmpty()) { thermalBlocked = true; null } else vals.max()
         } catch (_: Exception) { null }
     }
 

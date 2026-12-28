@@ -173,6 +173,7 @@ object AvatarEngine {
         ui.attachTo(tv)
         uiHelper = ui
         running = true
+        lastNanos = 0L
         Choreographer.getInstance().postFrameCallback(frameCb)
     }
 
@@ -191,8 +192,8 @@ object AvatarEngine {
         override fun doFrame(frameTimeNanos: Long) {
             if (!running) return
             Choreographer.getInstance().postFrameCallback(this)
-            val dtN = if (lastNanos == 0L) 16_000_000L else frameTimeNanos - lastNanos
-            if (dtN < 28_000_000L) return                          // ~30 fps cap saves battery
+            if (lastNanos != 0L && frameTimeNanos - lastNanos < 28_000_000L) return      // ~30 fps cap saves battery
+            val dtN = if (lastNanos == 0L) 33_000_000L else frameTimeNanos - lastNanos
             lastNanos = frameTimeNanos
             val dt = (dtN / 1e9f).coerceAtMost(0.1f)
             val e = engine ?: return

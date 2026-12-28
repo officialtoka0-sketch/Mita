@@ -29,8 +29,7 @@ class SpeechOut(private val app: MitaApp) {
     @Synchronized
     fun load() {
         if (en != null && ru != null) return
-        val rc = piperPhonemizeInitialize(app)
-        if (rc != 0) android.util.Log.w("SpeechOut", "piperPhonemizeInitialize returned $rc")
+        piperPhonemizeInitialize(app)
         if (ru == null) {
             ru = OfflineTts(
                 assetManager = app.assets,
@@ -73,8 +72,7 @@ class SpeechOut(private val app: MitaApp) {
             cfg.phonemeCodepoints = cps
             tts.generateWithConfig("", cfg)
         } else {
-            // Kokoro's lexicon has no "Mita": it would be skipped silently, so give it a spelling it knows
-            en!!.generate(clean.replace(Regex("(?i)\\bmita\\b"), "Meeta"), s.enSpeaker.coerceIn(0, max(0, en!!.numSpeakers() - 1)), genSpeed)
+            en!!.generate(clean, s.enSpeaker.coerceIn(0, max(0, en!!.numSpeakers() - 1)), genSpeed)
         }
         if (audio.samples.isEmpty()) return null
         return Audio(audio.samples, (audio.sampleRate * factor).toInt())
