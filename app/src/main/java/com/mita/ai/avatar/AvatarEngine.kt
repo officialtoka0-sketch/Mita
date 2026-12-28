@@ -49,6 +49,7 @@ object AvatarEngine {
     private var vw = 1; private var vh = 1
 
     val loaded = MutableStateFlow(false)
+    @Volatile var frames = 0L; @Volatile var notReady = 0L; @Volatile var noSwap = 0L; @Volatile var beginFailed = 0L
     /** Human readable reason why the 3D view is not available (null = fine). */
     val error = MutableStateFlow<String?>(null)
     private var nativeReady = false
@@ -196,8 +197,8 @@ object AvatarEngine {
             val dt = (dtN / 1e9f).coerceAtMost(0.1f)
             val e = engine ?: return
             val ui = uiHelper
-            if (ui == null || !ui.isReadyToRender) return
-            val sc = swapChain ?: return
+            if (ui == null || !ui.isReadyToRender) { notReady++; return }
+            val sc = swapChain ?: run { noSwap++; return }
             val frame = Avatar.step(dt)
             val a = asset
             if (a != null) {
@@ -212,7 +213,8 @@ object AvatarEngine {
             if (renderer.beginFrame(sc, frameTimeNanos)) {
                 renderer.render(view)
                 renderer.endFrame()
-            }
+                frames++
+            } else beginFailed++
         }
     }
 }

@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
         val model = i.getStringExtra("model"); val wake = i.getBooleanExtra("wake", false); val say = i.getStringExtra("say")
         val out = File(filesDir, "debug_state.txt")
         fun state(tag: String) = runCatching {
-            out.appendText("[$tag] phase=${app.brain.phase.value} status=${app.brain.status.value} micOn=${app.brain.micOn.value} avatarLoaded=${AvatarEngine.loaded.value} avatarError=${AvatarEngine.error.value} overlay=${MitaService.overlayActive.value}\n" +
+            out.appendText("[$tag] phase=${app.brain.phase.value} status=${app.brain.status.value} micOn=${app.brain.micOn.value} avatarLoaded=${AvatarEngine.loaded.value} avatarError=${AvatarEngine.error.value} overlay=${MitaService.overlayActive.value} frames=${AvatarEngine.frames} avatarSteps=${com.mita.ai.avatar.Avatar.steps} notReady=${AvatarEngine.notReady} noSwap=${AvatarEngine.noSwap} beginFailed=${AvatarEngine.beginFailed} attached=${AvatarEngine.isAttached} sleeping=${com.mita.ai.avatar.Avatar.isSleeping()}\n" +
                 "    reply=${app.brain.lastReply.value.take(300)}\n    stats=${app.stats.stats.value}\n    model=${app.settings.modelName} ctx=${app.settings.contextSize()} threads=${app.settings.threads()}\n")
         }
         val tts = i.getBooleanExtra("tts", false); val mic = i.getBooleanExtra("mic", false)
@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
         app.appScope.launch {
             out.writeText("debug run started\n"); delay(8000); state("after-start")
             if (model != null) { runCatching { out.appendText("model: " + app.models.onPicked(Uri.fromFile(File(model))) + "\n") }.onFailure { out.appendText("model pick failed: $it\n") } }
-            if (wake) { launch(Dispatchers.Main) { MitaService.start(this@MainActivity) }; app.brain.wake(); withTimeoutOrNull(240_000) { app.brain.phase.first { it == Phase.READY || it == Phase.ERROR } }; state("after-wake") }
+            if (wake) { launch(Dispatchers.Main) { MitaService.start(this@MainActivity) }; app.brain.wake(); withTimeoutOrNull(240_000) { app.brain.phase.first { it == Phase.READY || it == Phase.ERROR } }; delay(2500); app.brain.stopTalking(); state("after-wake") }
             shot("home"); delay(4000)
             if (overlay) {
                 launch(Dispatchers.Main) { app.settings.overlayOn = true; MitaService.start(this@MainActivity); delay(1500); MitaService.inst?.showOverlay() }
@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
                 try { val ok = app.brain.ears.start(); out.appendText("mic start -> $ok\n"); delay(4000); app.brain.ears.stop() }
                 catch (e: Throwable) { out.appendText("mic start failed: $e\n") }
             }
-            if (say != null) { app.brain.submit(say); delay(45_000); state("after-say") }
+            if (say != null) { app.brain.submit(say); delay(30_000); state("after-say"); app.brain.stopTalking() }
             state("final"); shot("final")
             out.appendText("debug run finished\n")
         }

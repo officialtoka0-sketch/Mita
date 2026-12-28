@@ -22,6 +22,10 @@ for i in $(seq 1 360); do   # up to 18 minutes
   echo "$st" | grep -q "debug run finished" && break
   sleep 3
 done
+win() { adb shell dumpsys window windows 2>/dev/null | grep -E "Window\{.* com\.mita\.ai[}/ ]" -A8 | grep -E "Window\{|mFrame=|mAttrs=" | head -8; }
+echo "--- before drag" > $OUT/drag.txt; win >> $OUT/drag.txt
+adb shell input swipe 350 1250 650 900 500; sleep 2; echo "--- after drag" >> $OUT/drag.txt; win >> $OUT/drag.txt
+adb exec-out screencap -p > $OUT/shot_after_drag.png 2>/dev/null
 adb shell uiautomator dump /sdcard/ui_end.xml >/dev/null 2>&1; adb pull /sdcard/ui_end.xml $OUT/ >/dev/null 2>&1
 adb shell input keyevent KEYCODE_HOME; sleep 3; adb exec-out screencap -p > $OUT/shot_launcher.png 2>/dev/null
 adb shell dumpsys window windows 2>/dev/null | grep -iE "Window\{.*(mita|ai\.mita)" -A6 | grep -iE "Window\{|mFrame|type=|ty=|isVisible|mViewVisibility" | head -20 > $OUT/windows.txt

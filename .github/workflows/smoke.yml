@@ -3,6 +3,9 @@ name: Smoke test (emulator)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -71,20 +74,23 @@ jobs:
           ui = re.findall(r'text="([^"]+)"', rd(o + 'ui_end.xml', 400000))
           parts = ['=== CRASH LINES ===', rd(o + 'crash_lines.txt', 2500), '=== DEBUG STATE ===', rd(o + 'debug_state.txt', 6000),
                    '=== LAST CRASH FILE ===', rd(o + 'last_crash.txt', 1500), '=== UI (end) ===', ' | '.join(x for x in ui if x.strip())[:900],
-                   '=== WINDOWS ===', rd(o + 'windows.txt', 1500), '=== APP LOG ===', rd(o + 'app_log.txt', 7000)]
+                   '=== WINDOWS ===', rd(o + 'windows.txt', 1500), '=== DRAG ===', rd(o + 'drag.txt', 1500), '=== APP LOG ===', rd(o + 'app_log.txt', 7000)]
           def esc(m): return m.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print('::warning title=Smoke report::' + esc('\n'.join(parts)[:30000]))
-          try:
-              from PIL import Image
-              for f in sorted(glob.glob(o + 'shot_*.png')):
-                  im = Image.open(f).convert('RGB'); w = 260; im = im.resize((w, int(im.height * w / im.width)))
-                  b = io.BytesIO(); im.save(b, 'JPEG', quality=60); data = base64.b64encode(b.getvalue()).decode()
-                  print('::notice title=IMG ' + os.path.basename(f) + '::' + data)
-          except Exception as e:
-              print('::notice title=img failed::' + str(e))
           crash = rd(o + 'crash_lines.txt', 100).strip()
           if crash and crash != '(missing)': raise SystemExit(1)
           PY
+
+      - name: Publish evidence (branch 'evidence')
+        if: always()
+        shell: bash
+        run: |
+          set -x
+          rm -rf /tmp/ev && mkdir /tmp/ev && cp -r smoke_out/* /tmp/ev/ 2>/dev/null || true
+          cp build.log /tmp/ev/build.log 2>/dev/null || true
+          cd /tmp/ev && git init -q && git checkout -q -b evidence && git config user.name ci && git config user.email ci@local
+          git add -A && git commit -q -m "smoke evidence ${{ github.run_id }}" || true
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" evidence || echo "push failed"
 
       - uses: actions/upload-artifact@v4
         if: always()

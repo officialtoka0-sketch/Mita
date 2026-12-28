@@ -40,6 +40,7 @@ object Avatar {
     @Volatile private var thinkFlag = false
     /** Where the avatar should face while walking (degrees about Y); the overlay service sets it. */
     @Volatile var walkFacing = 0f
+    @Volatile var steps = 0L
     val events = MutableSharedFlow<AvatarEvent>(extraBufferCapacity = 16)
     val currentGesture: String? get() = cur?.id
 
@@ -96,7 +97,7 @@ object Avatar {
 
     /** Advance the animation. Returns the smoothed frame (valid until the next call). */
     fun step(dt: Float): PoseFrame {
-        clock += dt
+        clock += dt; steps++
         // new gesture requests (the latest wins)
         while (true) { val req = queue.poll() ?: break; startGesture(req) }
 
