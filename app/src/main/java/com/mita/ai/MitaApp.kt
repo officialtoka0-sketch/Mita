@@ -22,6 +22,7 @@ class MitaApp : Application() {
     override fun onCreate() {
         super.onCreate()
         com.mita.ai.core.CrashLog.install(this)
+        com.mita.ai.avatar.AvatarEngine.init(this)
         settings = Settings(this)
         memory = MemoryStore(this)
         stats = SystemStats(this)

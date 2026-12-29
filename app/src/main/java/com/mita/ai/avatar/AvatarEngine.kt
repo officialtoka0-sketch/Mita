@@ -53,6 +53,16 @@ object AvatarEngine {
     /** Human readable reason why the 3D view is not available (null = fine). */
     val error = MutableStateFlow<String?>(null)
     private var nativeReady = false
+    private var appFiles: File? = null
+    private val pendingFlag get() = File(appFiles ?: File("/data/local/tmp"), "filament_pending")
+
+    /** Must be called once (Application.onCreate): enables the "crash-loop guard" for the native 3D engine. */
+    fun init(ctx: Context) { appFiles = ctx.filesDir }
+
+    /** A native abort cannot be caught: the flag file survives it, so the next start skips the 3D engine instead of crashing again. */
+    private fun attempts(): Int = runCatching { pendingFlag.readText().trim().toInt() }.getOrDefault(0)
+    fun guardTripped(): Boolean = appFiles != null && attempts() >= 2     // two unfinished starts in a row = native crash loop
+    fun resetGuard() { runCatching { pendingFlag.delete() }; error.value = null }
     val report = MutableStateFlow("")
     /** width / height of the model, used to size the overlay window. */
     @Volatile var aspect = 0.55f; private set
@@ -60,6 +70,8 @@ object AvatarEngine {
     /** Filament's JNI libraries are NOT loaded automatically: without these two calls the first Engine call crashes. */
     private fun initNative() {
         if (nativeReady) return
+        if (guardTripped()) throw IllegalStateException("3D-движок отключён: прошлый запуск рендера аварийно завершился (шейдеры/GPU). Нажми «Повторить», если хочешь попробовать снова.")
+        runCatching { pendingFlag.parentFile?.mkdirs(); pendingFlag.writeText((attempts() + 1).toString()) }
         Filament.init()
         Gltfio.init()
         nativeReady = true
@@ -123,6 +135,7 @@ object AvatarEngine {
             Log.e(TAG, "loadGlb failed", t)
             report.value = "Load failed: ${t.message}"
             error.value = t.javaClass.simpleName + ": " + (t.message ?: "")
+            if (t.message?.startsWith("3D-движок отключён") != true) runCatching { pendingFlag.delete() }   // a Java exception is not a native abort
             loaded.value = false
             false
         }
@@ -215,6 +228,7 @@ object AvatarEngine {
                 renderer.render(view)
                 renderer.endFrame()
                 frames++
+                if (frames == 90L) runCatching { pendingFlag.delete() }      // 3 seconds of stable rendering: the GPU path works
             } else beginFailed++
         }
     }

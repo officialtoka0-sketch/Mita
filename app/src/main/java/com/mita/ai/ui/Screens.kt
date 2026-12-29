@@ -164,7 +164,7 @@ fun HomeScreen(app: MitaApp, loadingAvatar: Boolean, onPickGlb: () -> Unit, onMi
                     Spacer(Modifier.height(10.dp))
                     val ctxR = LocalContext.current
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { runCatching { AvatarAssets.ensureDefault(ctxR) }.getOrNull()?.let { AvatarEngine.loadGlb(it) } }) { Text(tr("Повторить", "Retry")) }
+                        Button(onClick = { AvatarEngine.resetGuard(); runCatching { AvatarAssets.ensureDefault(ctxR) }.getOrNull()?.let { AvatarEngine.loadGlb(it) } }) { Text(tr("Повторить", "Retry")) }
                         OutlinedButton(onClick = onPickGlb) { Text(tr("Другая GLB", "Other GLB")) }
                     }
                 }
