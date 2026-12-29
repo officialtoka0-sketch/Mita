@@ -12,6 +12,19 @@ def postprocess(path):
     for m in j.get("materials", []):
         if m.get("alphaMode") == "BLEND" and not any(k in m.get("name", "") for k in DECALS):
             m["alphaMode"] = "MASK"; m["alphaCutoff"] = 0.5; changed += 1
+    # KHR_materials_specular (written by Blender) makes Filament pick its heaviest "sheen" ubershader, which does not
+    # even link on GPUs with the minimum GLES3 vertex-uniform limit (256) and aborts the process. We do not need it.
+    stripped = 0
+    for m in j.get("materials", []):
+        if "extensions" in m:
+            m["extensions"] = {k: v for k, v in m["extensions"].items() if k not in ("KHR_materials_specular", "KHR_materials_ior", "KHR_materials_sheen", "KHR_materials_clearcoat", "KHR_materials_transmission", "KHR_materials_volume", "KHR_materials_emissive_strength")}
+            if not m["extensions"]: del m["extensions"]
+            stripped += 1
+    for key in ("extensionsUsed", "extensionsRequired"):
+        if key in j:
+            j[key] = [e for e in j[key] if e not in ("KHR_materials_specular", "KHR_materials_ior", "KHR_materials_sheen", "KHR_materials_clearcoat", "KHR_materials_transmission", "KHR_materials_volume", "KHR_materials_emissive_strength")]
+            if not j[key]: del j[key]
+    print("postprocess: material extensions stripped", stripped)
     js = json.dumps(j, separators=(",", ":")).encode()
     js += b" " * ((4 - len(js) % 4) % 4)
     rest = b[20 + jl:]
