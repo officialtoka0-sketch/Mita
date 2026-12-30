@@ -93,12 +93,12 @@ object AvatarEngine {
         scene.skybox = null
 
         sun = EntityManager.get().create()
-        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(1f, 0.98f, 0.95f).intensity(110_000f).direction(0.3f, -0.5f, -1f).castShadows(false).build(e, sun)
+        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(1f, 0.98f, 0.95f).intensity(45_000f).direction(0.3f, -0.5f, -1f).castShadows(false).build(e, sun)
         scene.addEntity(sun)
         fill = EntityManager.get().create()
-        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(0.8f, 0.85f, 1f).intensity(35_000f).direction(-0.6f, -0.2f, -0.7f).castShadows(false).build(e, fill)
+        LightManager.Builder(LightManager.Type.DIRECTIONAL).color(0.8f, 0.85f, 1f).intensity(12_000f).direction(-0.6f, -0.2f, -0.7f).castShadows(false).build(e, fill)
         scene.addEntity(fill)
-        ibl = IndirectLight.Builder().irradiance(1, floatArrayOf(1f, 1f, 1f)).intensity(30_000f).build(e)
+        ibl = IndirectLight.Builder().irradiance(1, floatArrayOf(1f, 1f, 1f)).intensity(14_000f).build(e)
         scene.indirectLight = ibl
 
         assetLoader = AssetLoader(e, UbershaderProvider(e), EntityManager.get())

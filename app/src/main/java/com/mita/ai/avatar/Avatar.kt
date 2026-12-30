@@ -44,6 +44,14 @@ object Avatar {
     val events = MutableSharedFlow<AvatarEvent>(extraBufferCapacity = 16)
     val currentGesture: String? get() = cur?.id
 
+    /** Text snapshot of the current (smoothed) pose, used by the CI smoke test. */
+    fun debugDump(): String {
+        val s = smooth; val sb = StringBuilder()
+        for (j in listOf(J.UA_L, J.UA_R, J.LA_L, J.LA_R, J.HEAD, J.HIPS, J.SPINE)) sb.append("${j.name}(p=${s.p[j.ordinal].toInt()},r=${s.r[j.ordinal].toInt()},y=${s.y[j.ordinal].toInt()}) ")
+        sb.append("gesture=${cur?.id} sleeping=$sleepFlag think=$thinkFlag clock=${clock.toInt()}")
+        return sb.toString()
+    }
+
     fun play(id: String) { if (Gestures.get(id) != null) queue.add(id) }
     fun mouth(v: Float) { mouthTarget = v.coerceIn(0f, 1f) }
     fun sleeping(b: Boolean) { sleepFlag = b }
