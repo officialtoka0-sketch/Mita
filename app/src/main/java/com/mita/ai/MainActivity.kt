@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
         val out = File(filesDir, "debug_state.txt")
         fun state(tag: String) = runCatching {
             out.appendText("[$tag] phase=${app.brain.phase.value} status=${app.brain.status.value} micOn=${app.brain.micOn.value} avatarLoaded=${AvatarEngine.loaded.value} avatarError=${AvatarEngine.error.value} overlay=${MitaService.overlayActive.value} frames=${AvatarEngine.frames} avatarSteps=${com.mita.ai.avatar.Avatar.steps} notReady=${AvatarEngine.notReady} noSwap=${AvatarEngine.noSwap} beginFailed=${AvatarEngine.beginFailed} attached=${AvatarEngine.isAttached} sleeping=${com.mita.ai.avatar.Avatar.isSleeping()}\n" +
-                "    reply=${app.brain.lastReply.value.take(300)}\n    stats=${app.stats.stats.value}\n    model=${app.settings.modelName} ctx=${app.settings.contextSize()} threads=${app.settings.threads()}\n    pose=${com.mita.ai.avatar.Avatar.debugDump()}\n    rig=${AvatarEngine.report.value.lineSequence().filter { it.isNotBlank() }.take(24).joinToString(" ; ")}\n")
+                "    reply=${app.brain.lastReply.value.take(300)}\n    stats=${app.stats.stats.value}\n    model=${app.settings.modelName} ctx=${app.settings.contextSize()} threads=${app.settings.threads()}\n    pose=${com.mita.ai.avatar.Avatar.debugDump()}\n    rigdbg=${AvatarEngine.rigDebug()}\n    rig=${AvatarEngine.report.value.lineSequence().filter { it.isNotBlank() }.take(24).joinToString(" ; ")}\n")
         }
         val tts = i.getBooleanExtra("tts", false); val mic = i.getBooleanExtra("mic", false)
         val overlay = i.getBooleanExtra("overlay", false); val gestures = i.getStringExtra("gestures")

@@ -5,6 +5,8 @@ APK=app/build/outputs/apk/debug/app-debug.apk
 PKG=com.mita.ai
 OUT=smoke_out; mkdir -p $OUT
 adb wait-for-device; adb shell input keyevent 82 || true
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put global window_animation_scale 0 || true
 adb logcat -c; (adb logcat -v threadtime -b all > $OUT/logcat_stream.txt 2>&1 &) ; sleep 1
 echo "emulator ready: $(adb shell getprop ro.build.version.release) sdk $(adb shell getprop ro.build.version.sdk) abi $(adb shell getprop ro.product.cpu.abi)" | tee $OUT/emulator.txt
 adb install -r -g "$APK" 2>&1 | tail -2 | tee $OUT/install.txt

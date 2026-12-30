@@ -146,6 +146,8 @@ class AvatarRig(private val engine: Engine, private val asset: FilamentAsset) {
     }
 
     private val tmp = FloatArray(16)
+    @Volatile var debug = ""
+    @Volatile var applied = 0L
 
     fun apply(f: PoseFrame) {
         if (bones.isEmpty()) return
@@ -160,6 +162,7 @@ class AvatarRig(private val engine: Engine, private val asset: FilamentAsset) {
             val rw = Quat.axisAngle(b.d, f.y[i]) * Quat.axisAngle(b.rollAxis, roll) * Quat.axisAngle(b.pitchAxis, f.p[i])
             val delta = b.parentQ.inv() * rw * b.parentQ
             val q = (delta * b.restQ).norm()
+            if (j == J.UA_L && (applied % 30L) == 0L) debug = "UA_L p=${f.p[i].toInt()} r=${f.r[i].toInt()} rollEff=${roll.toInt()} restRoll=${b.restRollDeg.toInt()} d=(${"%.2f".format(b.d.x)},${"%.2f".format(b.d.y)},${"%.2f".format(b.d.z)}) rollAxis=(${"%.1f".format(b.rollAxis.x)},${"%.1f".format(b.rollAxis.y)},${"%.1f".format(b.rollAxis.z)}) q=(${"%.2f".format(q.w)},${"%.2f".format(q.x)},${"%.2f".format(q.y)},${"%.2f".format(q.z)}) restQ=(${"%.2f".format(b.restQ.w)},${"%.2f".format(b.restQ.x)},${"%.2f".format(b.restQ.y)},${"%.2f".format(b.restQ.z)})"
             var t = b.restT
             if (j == J.HIPS) {
                 val off = Vec(f.hipsX, f.hipsY, f.hipsZ) * modelHeight
@@ -169,5 +172,6 @@ class AvatarRig(private val engine: Engine, private val asset: FilamentAsset) {
             tm.setTransform(b.ti, tmp)
         }
         asset.instance.animator.updateBoneMatrices()
+        applied++
     }
 }
