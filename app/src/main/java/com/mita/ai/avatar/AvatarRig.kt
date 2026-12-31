@@ -141,12 +141,15 @@ class AvatarRig(private val engine: Engine, private val asset: FilamentAsset) {
                 b.restRollDeg = Math.toDegrees(atan2((b.d.dot(out)).toDouble(), (-b.d.y).toDouble())).toFloat()
             }
         }
+        dups = chosen.entries.joinToString(",") { (j, c) -> "${j.name}:${names.values.count { it == c.name }}" }
         report.append("bones mapped: ${bones.size}/${J.values().size}\n")
         for (j in J.values()) report.append("  $j -> ${chosen[j]?.name ?: "NOT FOUND"}\n")
     }
 
     private val tmp = FloatArray(16)
     @Volatile var debug = ""
+    @Volatile var debug2 = ""
+    var dups = ""
     @Volatile var applied = 0L
 
     fun apply(f: PoseFrame) {
@@ -172,6 +175,13 @@ class AvatarRig(private val engine: Engine, private val asset: FilamentAsset) {
             tm.setTransform(b.ti, tmp)
         }
         asset.instance.animator.updateBoneMatrices()
+        if (applied % 30L == 0L) {
+            val w = FloatArray(16); val l = FloatArray(16)
+            fun pos(j: J): String { val b = bones[j] ?: return "-"; tm.getWorldTransform(b.ti, w); return "(%.2f,%.2f,%.2f)".format(w[12], w[13], w[14]) }
+            val ua = bones[J.UA_L]; var lq = "-"
+            if (ua != null) { tm.getTransform(ua.ti, l); val q = M4.rotation(l); lq = "(%.2f,%.2f,%.2f,%.2f)".format(q.w, q.x, q.y, q.z) }
+            debug2 = "world UA_L=${pos(J.UA_L)} LA_L=${pos(J.LA_L)} HAND_L=${pos(J.HAND_L)} HEAD=${pos(J.HEAD)} | readback UA_L localQ=$lq | dupNames=$dups"
+        }
         applied++
     }
 }

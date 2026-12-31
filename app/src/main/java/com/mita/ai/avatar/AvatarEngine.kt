@@ -200,7 +200,7 @@ object AvatarEngine {
     }
 
     val isAttached get() = textureView != null
-    fun rigDebug(): String = "applied=${rig?.applied} " + (rig?.debug ?: "-")
+    fun rigDebug(): String = "applied=${rig?.applied} " + (rig?.debug ?: "-") + " || " + (rig?.debug2 ?: "-")
 
     private val frameCb = object : Choreographer.FrameCallback {
         override fun doFrame(frameTimeNanos: Long) {

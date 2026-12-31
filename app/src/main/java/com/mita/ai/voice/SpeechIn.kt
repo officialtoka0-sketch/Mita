@@ -67,8 +67,12 @@ class SpeechIn(private val app: MitaApp, private val onText: (String) -> Unit) {
     }
 
     @SuppressLint("MissingPermission")
+    @Synchronized
     fun start(): Boolean {
         if (job?.isActive == true) return true
+        // an old loop that is still unwinding must not touch the (non thread-safe) VAD together with the new one
+        job?.let { old -> runBlocking { withTimeoutOrNull(2000) { old.cancelAndJoin() } } }
+        worker?.let { runBlocking { withTimeoutOrNull(1000) { it.cancelAndJoin() } } }
         ensureModels()
         val sr = 16000
         val minBuf = AudioRecord.getMinBufferSize(sr, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT)
@@ -107,11 +111,12 @@ class SpeechIn(private val app: MitaApp, private val onText: (String) -> Unit) {
                     }
                 }
             } finally {
-                runCatching { r.stop() }; r.release(); rec = null; segs.close(); v.reset(); job = null; onStopped?.invoke()
+                runCatching { r.stop() }; r.release(); rec = null; segs.close(); v.reset(); onStopped?.invoke()
             }
         }
         return true
     }
 
-    fun stop() { job?.cancel(); worker?.cancel(); job = null; worker = null }
+    @Synchronized
+    fun stop() { job?.cancel(); worker?.cancel() }
 }

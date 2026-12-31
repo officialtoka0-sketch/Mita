@@ -29,6 +29,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
+    companion object { private val debugOnce = java.util.concurrent.atomic.AtomicBoolean(false) }
     private val app get() = application as MitaApp
 
     private val pickGguf = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -55,6 +56,7 @@ class MainActivity : ComponentActivity() {
     /** Test hook for the CI emulator (debug builds only): am start -a com.mita.ai.DEBUG --es model PATH --ez wake true --es say TEXT */
     private fun handleDebugIntent(i: Intent?) {
         if (i?.action != "com.mita.ai.DEBUG" || (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) == 0) return
+        if (!debugOnce.compareAndSet(false, true)) return
         val model = i.getStringExtra("model"); val wake = i.getBooleanExtra("wake", false); val say = i.getStringExtra("say")
         val out = File(filesDir, "debug_state.txt")
         fun state(tag: String) = runCatching {
