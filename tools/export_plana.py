@@ -178,7 +178,7 @@ for o in meshes:
     names = {g.index: g.name for g in o.vertex_groups}
     for v in o.data.vertices:
         for g in v.groups:
-            if g.weight > 0.001: used.add(names[g.group])
+            if g.weight > 0.001 and names[g.group] in rig.data.bones and rig.data.bones[names[g.group]].use_deform: used.add(names[g.group])
 bones = rig.data.bones
 TWIST = re.compile(r"^DEF-(Left|Right) (arm|elbow|knee|leg)\.\d+$")
 CORE = ["DEF-Hips", "DEF-Spine", "DEF-Chest", "DEF-Upper Chest", "DEF-Neck", "DEF-Head"]
@@ -260,7 +260,14 @@ for o in meshes:
         acc = {}
         for g in v.groups:
             if g.weight <= 0.001: continue
-            t = target_for(vg_names[g.group]); acc[t] = acc.get(t, 0.0) + g.weight
+            nm = vg_names[g.group]
+            # Only DEFORM bones move the mesh in Blender. Weights painted on control/ORG/MCH bones do nothing there, and
+            # if they are merged they drag the mesh along with the hips/head (arms that do not follow the arm bones).
+            bn = bones.get(nm)
+            if bn is None or not bn.use_deform: continue
+            t = target_for(nm); acc[t] = acc.get(t, 0.0) + g.weight
+        if not acc:                                   # a vertex without any deform weight would collapse to the origin
+            acc["DEF-Head" if v.co.z > 1.15 else "DEF-Hips"] = 1.0
         infl.append(acc)
     bpy.context.view_layer.objects.active = o
     o.select_set(True)
