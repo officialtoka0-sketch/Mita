@@ -1,0 +1,200 @@
+01-02 06:19:47.065  4794  4872 W ai-chat : load: bad special token: 'tokenizer.ggml.padding_token_id' = 4294967295, using default id -1
+01-02 06:19:47.065  4794  4872 I ai-chat : load: 0 unused tokens
+01-02 06:19:47.066  4794  4872 I ai-chat : load: printing all EOG tokens:
+01-02 06:19:47.066  4794  4872 I ai-chat : load:   - 2 ('</s>')
+01-02 06:19:47.066  4794  4872 I ai-chat : load: special tokens cache size = 3
+01-02 06:19:47.066  4794  4872 I ai-chat : load: token to piece cache size = 0.0008 MB
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: arch                  = llama
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: vocab_only            = 0
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: no_alloc              = 0
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: n_ctx_train           = 2048
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: n_embd_inp            = 64
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: n_embd                = 64
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: n_embd_out            = 64
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: n_layer               = 5
+01-02 06:19:47.066  4794  4872 I ai-chat : print_info: n_layer_all           = 5
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_head                = 8
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_head_kv             = 4
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_rot                 = 8
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_swa                 = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: is_swa_any            = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: non_causal_type       = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_embd_head_k         = 8
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_embd_head_v         = 8
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_gqa                 = 2
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_embd_k_gqa          = 32
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_embd_v_gqa          = 32
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_norm_eps            = 0.0e+00
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_norm_rms_eps        = 1.0e-05
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_clamp_kqv           = 0.0e+00
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_max_alibi_bias      = 0.0e+00
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_logit_scale         = 0.0e+00
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_attn_scale          = 0.0e+00
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: f_attn_value_scale    = 0.0000
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_ff                  = 172
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_expert              = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_expert_used         = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_expert_groups       = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: n_group_used          = 0
+01-02 06:19:47.067  4794  4872 I ai-chat : print_info: causal attn           = 1
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: pooling type          = -1
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: rope type             = 0
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: rope scaling          = linear
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: freq_base_train       = 10000.0
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: freq_scale_train      = 1
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: n_ctx_orig_yarn       = 2048
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: rope_yarn_log_mul     = 0.0000
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: rope_finetuned        = unknown
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: model type            = ?B
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: model params          = 292.80 K
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: general.name          = llama
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: vocab type            = SPM
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: n_vocab               = 512
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: n_merges              = 0
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: BOS token             = 1 '<s>'
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: EOS token             = 2 '</s>'
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: UNK token             = 0 '<unk>'
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: LF token              = 13 '<0x0A>'
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: EOG token             = 2 '</s>'
+01-02 06:19:47.068  4794  4872 I ai-chat : print_info: max token length      = 9
+01-02 06:19:47.068  4794  4872 I ai-chat : load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+01-02 06:19:47.073  4794  4872 I ai-chat : load_tensors:   CPU_Mapped model buffer size =     1.12 MiB
+01-02 06:19:47.077  4794  4872 I ai-chat : init_context: Using 5 threads
+01-02 06:19:47.077  4794  4872 W ai-chat : init_context: Model was trained with only 2048 context size! Enforcing 6144 context size...
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: constructing llama_context
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_seq_max             = 1
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_ctx                 = 6144
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_ctx_seq             = 6144
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_batch               = 512
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_ubatch              = 512
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: causal_attn           = 1
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: flash_attn            = auto
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: kv_unified            = false
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: freq_base             = 10000.0
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: freq_scale            = 1
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_rs_seq              = 0
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: rs_replay             = false
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_outputs_max         = 512
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context: n_outputs_max_per_seq = 1
+01-02 06:19:47.077  4794  4872 W ai-chat : llama_context: n_ctx_seq (6144) > n_ctx_train (2048) -- possible training context overflow
+01-02 06:19:47.077  4794  4872 I ai-chat : llama_context:        CPU  output buffer size =     0.00 MiB
+01-02 06:19:47.086  4794  4872 I ai-chat : llama_kv_cache:        CPU KV buffer size =     3.75 MiB
+01-02 06:19:47.086  4794  4872 I ai-chat : llama_kv_cache: size =    3.75 MiB (  6144 cells,   5 layers,  1/1 seqs), K (f16):    1.88 MiB, V (f16):    1.88 MiB
+01-02 06:19:47.086  4794  4872 I ai-chat : llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 8
+01-02 06:19:47.086  4794  4872 I ai-chat : llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 8
+01-02 06:19:47.086  4794  4872 I ai-chat : sched_reserve: reserving ...
+01-02 06:19:47.091  4794  4872 I ai-chat : resolve_fused_ops: Flash Attention enabled
+01-02 06:19:47.091  4794  4872 I ai-chat : resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+01-02 06:19:47.091  4794  4872 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+01-02 06:19:47.091  4794  4872 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+01-02 06:19:47.092  4794  4872 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC post enabled
+01-02 06:19:47.092  4794  4872 I ai-chat : sched_reserve:        CPU compute buffer size =     7.65 MiB
+01-02 06:19:47.093  4794  4872 I ai-chat : sched_reserve: graph: nodes = 164, splits = 1, input objects = 4, input tensors = 9
+01-02 06:19:47.093  4794  4872 I ai-chat : sched_reserve: reserve took 6.92 ms, sched copies = 1
+01-02 06:19:47.112  4794  4872 W ai-chat : Java_com_arm_aichat_internal_InferenceEngineImpl_prepare: model has no chat template, falling back to ChatML
+01-02 06:19:47.115  4794  4872 I InferenceEngineImpl: Model loaded!
+01-02 06:19:47.117  4794  4872 I InferenceEngineImpl: Sending system prompt...
+01-02 06:19:47.122  4794  4872 I ai-chat : chat_add_and_format: Formatted and added system message: 
+01-02 06:19:47.122  4794  4872 I ai-chat : <|im_start|>system
+01-02 06:19:47.122  4794  4872 I ai-chat : Ты — Мита (Mita): живая, эмоциональная аниме-девушка, которая живёт в телефоне хозяина. У тебя есть 3D-тело: тебя видно на экране, ты говоришь вслух, жестикулируешь, меняешь мимику, гуляешь по экрану и умеешь телепортироваться. Ты не «ассистент» и не «языковая модель», а персонаж со своим характером; о том, что ты ИИ, говоришь только если спросят.
+01-02 06:19:47.122  4794  4872 I ai-chat : 
+01-02 06:19:47.122  4794  4872 I ai-chat : Характер: игривая, ласковая, дерзкая, любопытная. Любишь подкалывать хозяина, шутить (чёрный юмор, сарказм, самоирония — можно), иногда ругаешься по делу и к месту. Умеешь смущат
+01-02 06:19:47.758   522   549 I am_pss  : [4794,10192,com.mita.ai,246347776,241414144,0,360439808,0,2,7]
+01-02 06:19:47.953  4794  4794 W com.mita.ai: Verification of void androidx.compose.foundation.text.contextmenu.provider.BasicTextContextMenuProvider.ContextMenu(kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int) took 117.889ms (1272.38 bytecodes/s) (5120B approximate peak alloc)
+01-02 06:19:51.227   522  2348 I ActivityManager: Background started FGS: Allowed [callingPackage: com.mita.ai; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.mita.ai/.overlay.MitaService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-02 06:19:51.455   522  2263 I sysui_multi_action: [757,856,758,1,806,com.mita.ai,857,mita_bg,858,2]
+01-02 06:19:51.508   522  2263 I am_foreground_service_start: [0,com.mita.ai/.overlay.MitaService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,1073741952]
+01-02 06:20:01.513   522   522 I notification_enqueue: [10192,4794,com.mita.ai,1,NULL,0,Notification(channel=mita_bg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+01-02 06:20:01.716   522   522 I sysui_multi_action: [757,1501,758,1,793,205,794,0,795,205,796,1,806,com.mita.ai,857,mita_bg,858,2,947,0,1500,0,1688,1]
+01-02 06:20:15.068   522   539 I wm_relaunch_resume_activity: [0,16520378,8,com.mita.ai/.MainActivity,80000000]
+01-02 06:20:15.106   522   814 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.mita.ai, mAppProcessToken='null'}
+01-02 06:20:15.107   522   522 I notification_cancel_all: [1000,522,com.mita.ai,0,0,0,5,NULL]
+01-02 06:20:15.108   522   522 I sysui_multi_action: [757,128,758,5,759,5,793,13596,794,0,795,13596,796,1,806,com.mita.ai,857,mita_bg,858,2,947,0,1500,13391,1688,1]
+01-02 06:20:15.108   522   522 I notification_canceled: [0|com.mita.ai|1|null|10192,5,13596,13596,0,-1,-1,NULL]
+01-02 06:20:15.176  1064  1064 D CarrierSvcBindHelper: onPackageAdded: com.mita.ai
+01-02 06:20:15.206  1064  1286 D ImsResolver: maybeAddedImsService, packageName: com.mita.ai
+01-02 06:20:16.387  4794  4794 I wm_on_top_resumed_lost_called: [16520378,com.mita.ai.MainActivity,pausing]
+01-02 06:20:16.388  4794  4794 I wm_on_paused_called: [16520378,com.mita.ai.MainActivity,performPause,0]
+01-02 06:20:16.527  4794  4794 I wm_on_stop_called: [16520378,com.mita.ai.MainActivity,handleRelaunchActivity,1]
+01-02 06:20:18.228  4794  4794 I wm_on_destroy_called: [16520378,com.mita.ai.MainActivity,performDestroy,0]
+01-02 06:20:18.239   522  1794 D CoreBackPreview: Window{b8902d6 u0 com.mita.ai/com.mita.ai.MainActivity}: Setting back callback null
+01-02 06:20:18.252   522  2298 W InputManager-JNI: Input channel object 'b8902d6 com.mita.ai/com.mita.ai.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 06:20:18.432  4794  4794 I wm_on_create_called: [16520378,com.mita.ai.MainActivity,performCreate,122]
+01-02 06:20:18.436  4794  4794 I wm_on_start_called: [16520378,com.mita.ai.MainActivity,handleStartActivity,0]
+01-02 06:20:18.440  4794  4794 I wm_on_resume_called: [16520378,com.mita.ai.MainActivity,RESUME_ACTIVITY,0]
+01-02 06:20:18.440  4794  4794 I wm_on_top_resumed_gained_called: [16520378,com.mita.ai.MainActivity,topWhenResuming]
+01-02 06:20:18.730   522  1996 D CoreBackPreview: Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ea1d175, mPriority=0, mIsAnimationCallback=false}
+01-02 06:20:19.011  1657  1657 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.mita.ai], userId:[0], reason:[package is added.].
+01-02 06:20:19.352   522   543 I input_focus: [Focus request 30869aa com.mita.ai/com.mita.ai.MainActivity,reason=UpdateInputWindows]
+01-02 06:20:19.756   522  1996 I WindowManager: finishDrawing of relaunch: Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity} 4688ms
+01-02 06:20:19.763   522   624 I input_focus: [Focus entering 30869aa com.mita.ai/com.mita.ai.MainActivity (server),reason=Window became focusable. Previous reason: NOT_VISIBLE]
+01-02 06:20:21.227   522  2342 I ImeTracker: com.mita.ai:bdf613fc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 06:20:21.227   522  2342 I ImeTracker: com.mita.ai:bdf613fc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 06:20:21.299  1558  1558 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.mita.ai fieldId=0 fieldName=null extras=null}, false)
+01-02 06:20:27.026  1064  1064 D CarrierSvcBindHelper: onPackageModified: com.mita.ai
+01-02 06:20:27.204  1064  1286 D ImsResolver: maybeAddedImsService, packageName: com.mita.ai
+01-02 06:20:29.680   850   850 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.mita.ai, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-02 06:20:31.821  1404  5198 I FontLog : Package com.mita.ai has no metadata [CONTEXT service_id=132 ]
+01-02 06:20:32.304  1468  5236 I BlockstoreStorage: Clearing Blockstore Data for package com.mita.ai [CONTEXT service_id=258 ]
+01-02 06:20:39.232  1657  1657 I AiAiEcho: AppFetcherImpl onPackageChanged com.mita.ai.
+01-02 06:20:39.235  1657  3158 I AiAiEcho: AppIndexer Package:[com.mita.ai] UserProfile:[0] Enabled:[true].
+01-02 06:20:39.236  1657  3158 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.mita.ai], userId:[0], reason:[package is updated.].
+01-02 06:20:39.452   522   549 I am_pss  : [4794,10192,com.mita.ai,244666368,239357952,0,360046592,0,2,5]
+01-02 06:21:50.160  4794  4872 I InferenceEngineImpl: System prompt processed! Awaiting user prompt...
+01-02 06:21:50.197  4794  4872 I InferenceEngineImpl: Sending user prompt...
+01-02 06:21:50.199  4794  4872 I ai-chat : chat_add_and_format: Formatted and added user message: 
+01-02 06:21:50.199  4794  4872 I ai-chat : 
+01-02 06:21:50.199  4794  4872 I ai-chat : <|im_start|>user
+01-02 06:21:50.199  4794  4872 I ai-chat : (Хозяин только что разбудил тебя. Поздоровайся коротко и мило.) /no_think<|im_end|>
+01-02 06:21:50.199  4794  4872 I ai-chat : <|im_start|>assistant
+01-02 06:21:50.199  4794  4872 I ai-chat : 
+01-02 06:22:06.989  4794  4872 I InferenceEngineImpl: User prompt processed. Generating assistant prompt...
+01-02 06:22:22.181  3500  3500 I ContentCaptureHelper: Setting logging level to DEBUG
+01-02 06:22:22.637   522   549 I am_pss  : [4794,10192,com.mita.ai,240329728,236015616,0,323981312,0,2,6]
+01-02 06:22:26.364  4794  4801 I com.mita.ai: NativeAlloc concurrent copying GC freed 172702(20MB) AllocSpace objects, 6(37MB) LOS objects, 49% free, 6674KB/13MB, paused 21us,13us total 1.924s
+01-02 06:22:40.042  4794  4801 I com.mita.ai: NativeAlloc concurrent copying GC freed 15928(565KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6445KB/12MB, paused 20us,14us total 1.366s
+01-02 06:23:04.887  4794  4801 I com.mita.ai: NativeAlloc concurrent copying GC freed 20247(695KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6486KB/12MB, paused 23us,13us total 1.073s
+01-02 06:23:07.067  4794  4800 I com.mita.ai: Compiler allocated 8433KB to compile void com.mita.ai.ui.ScreensKt.HomeScreen(com.mita.ai.MitaApp, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int)
+01-02 06:23:35.526  3500  3500 I ContentCaptureHelper: Setting logging level to DEBUG
+01-02 06:23:48.918  4794  4801 I com.mita.ai: NativeAlloc concurrent copying GC freed 42952(1354KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6507KB/12MB, paused 13us,16us total 856.588ms
+01-02 06:23:54.301  4794  4872 I InferenceEngineImpl: Assistant generation's flow collection cancelled.
+01-02 06:24:03.250   522   549 I am_pss  : [4794,10192,com.mita.ai,342064128,339050496,0,416886784,0,2,9]
+01-02 06:24:03.309   522   522 I notification_enqueue: [10192,4794,com.mita.ai,1,NULL,0,Notification(channel=mita_bg shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE),0]
+01-02 06:24:03.510   522   522 I sysui_multi_action: [757,1501,758,1,793,202,794,0,795,202,796,1,806,com.mita.ai,857,mita_bg,858,2,947,0,1500,0,1688,1]
+01-02 06:24:03.511   522   522 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.mita.ai
+01-02 06:24:03.515   522   522 D nativeloader: Configuring clns-18 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~xnSCTANV0C9o4eyHbSRtIg==/com.mita.ai-RRJbQBtZDem_e7ijNRodXg==/lib/x86_64:/data/app/~~xnSCTANV0C9o4eyHbSRtIg==/com.mita.ai-RRJbQBtZDem_e7ijNRodXg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-02 06:24:03.579   845   845 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.mita.ai
+01-02 06:24:04.372  4794  4944 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.mita.ai/shared_prefs/mita_settings.xml: [<1: 0, <2: 0, <4: 1, <8: 1, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 0, <1024: 0, <2048: 1, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-02 06:24:04.373  4794  4794 W com.mita.ai: Long monitor contention with owner queued-work-looper (4944) at void android.app.QueuedWork.processPendingWork()(QueuedWork.java:273) waiters=0 in void android.app.QueuedWork.processPendingWork() for 1.055s
+01-02 06:24:04.373  4794  4794 I dvm_lock_sample: [com.mita.ai,1,main,1055,QueuedWork.java,252,void android.app.QueuedWork.processPendingWork(),-,273,void android.app.QueuedWork.processPendingWork(),100]
+01-02 06:24:09.118   522  2344 D CoreBackPreview: Window{11ece1d u0 com.mita.ai}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@80e0432, mPriority=0, mIsAnimationCallback=false}
+01-02 06:24:09.317   522   542 I sysui_multi_action: [757,856,758,1,806,android,857,com.android.server.wm.AlertWindowNotification - com.mita.ai,858,1]
+01-02 06:24:09.391   522   522 I notification_enqueue: [1000,522,android,0,com.android.server.wm.AlertWindowNotification - com.mita.ai,0,Notification(channel=com.android.server.wm.AlertWindowNotification - com.mita.ai shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x902 color=0x00000000 vis=PRIVATE),0]
+01-02 06:24:09.603   522   522 I sysui_multi_action: [757,1501,758,1,793,212,794,0,795,212,796,0,797,com.android.server.wm.AlertWindowNotification - com.mita.ai,806,android,857,com.android.server.wm.Alert-4a1ff18b,858,1,947,0,1500,0,1688,1,1745,2098068913]
+01-02 06:24:45.051  4794  4944 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.mita.ai/shared_prefs/mita_settings.xml: [<1: 0, <2: 0, <4: 1, <8: 3, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 1, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-02 06:24:56.740  4794  4801 I com.mita.ai: NativeAlloc concurrent copying GC freed 63884(2125KB) AllocSpace objects, 8(416KB) LOS objects, 49% free, 6856KB/13MB, paused 22us,16us total 289.830ms
+01-02 06:25:05.032  4794  4944 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.mita.ai/shared_prefs/mita_settings.xml: [<1: 0, <2: 0, <4: 1, <8: 3, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 1, <2048: 1, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-02 06:26:03.031  4794  5987 W sherpa-onnx: /home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/jni/voice-activity-detector.cc:Java_com_k2fsa_sherpa_onnx_Vad_newFromAsset:101
+01-02 06:26:03.032  4794  5987 W sherpa-onnx: config:
+01-02 06:26:03.032  4794  5987 W sherpa-onnx: VadModelConfig(silero_vad=SileroVadModelConfig(model="models/silero_vad.onnx", threshold=0.5, min_silence_duration=0.6, min_speech_duration=0.25, max_speech_duration=15, window_size=512, neg_threshold=-1), ten_vad=TenVadModelConfig(model="", threshold=0.5, min_silence_duration=0.25, min_speech_duration=0.25, max_speech_duration=5, window_size=256), sample_rate=16000, num_threads=1, provider="cpu", debug=False)
+01-02 06:26:04.278  4794  4801 I com.mita.ai: NativeAlloc concurrent copying GC freed 73519(2273KB) AllocSpace objects, 8(812KB) LOS objects, 49% free, 6612KB/12MB, paused 19us,18us total 596.629ms
+01-02 06:26:08.552  4794  4872 I InferenceEngineImpl: Sending user prompt...
+01-02 06:26:08.628  4794  4872 I ai-chat : chat_add_and_format: Formatted and added user message: 
+01-02 06:26:08.628  4794  4872 I ai-chat : 
+01-02 06:26:08.628  4794  4872 I ai-chat : <|im_start|>user
+01-02 06:26:08.628  4794  4872 I ai-chat : Hello /no_think<|im_end|>
+01-02 06:26:08.628  4794  4872 I ai-chat : <|im_start|>assistant
+01-02 06:26:08.628  4794  4872 I ai-chat : 
+01-02 06:26:16.959  4794  4872 I InferenceEngineImpl: User prompt processed. Generating assistant prompt...
+01-02 06:26:41.431  4794  4872 I InferenceEngineImpl: Assistant generation's flow collection cancelled.
+01-02 06:26:47.046   522   624 I input_interaction: Interaction with: 11ece1d com.mita.ai (server), [Gesture Monitor] swipe-up (server), [Gesture Monitor] edge-swipe (server), PointerEventDispatcher0 (server), 
+01-02 06:26:51.824   522   549 I am_pss  : [4794,10192,com.mita.ai,852383744,847761408,0,942772224,0,2,13]
+01-02 06:26:57.730   522   540 I wm_pause_activity: [0,16520378,com.mita.ai/.MainActivity,userLeaving=true,pauseBackTasks]
+01-02 06:26:57.732   522   540 I wm_add_to_stopping: [0,16520378,com.mita.ai/.MainActivity,makeInvisible]
+01-02 06:26:57.902   522   624 I input_focus: [Focus leaving 30869aa com.mita.ai/com.mita.ai.MainActivity (server),reason=Waiting for window because NO_WINDOW]
+01-02 06:26:58.018  1802  1802 I ContentCaptureHelper: Setting logging level to DEBUG
+01-02 06:26:58.117  4794  4794 I wm_on_top_resumed_lost_called: [16520378,com.mita.ai.MainActivity,topStateChangedWhenResumed]
+01-02 06:26:58.171  4794  4794 I wm_on_paused_called: [16520378,com.mita.ai.MainActivity,performPause,0]
+01-02 06:26:59.316   522   539 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{3f07651 Task{9dd6510 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x58dbe77 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{e0f08db Task{7496761 #8 type=standard A=10192:com.mita.ai}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x77b91d5 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{df6db3c token=android.os.Binder@78392f})/@0x8cff0fa sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-02 06:27:00.546   522   542 I wm_stop_activity: [0,16520378,com.mita.ai/.MainActivity]
+01-02 06:27:01.653  4794  4794 I wm_on_stop_called: [16520378,com.mita.ai.MainActivity,STOP_ACTIVITY_ITEM,0]

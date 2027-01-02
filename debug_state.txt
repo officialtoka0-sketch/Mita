@@ -1,0 +1,60 @@
+debug run started
+[after-start] phase=SLEEPING status= micOn=false avatarLoaded=true avatarError=null overlay=false frames=2 avatarSteps=19 notReady=0 noSwap=0 beginFailed=16 attached=true sleeping=true
+    reply=
+    stats=Stats(ramTotalMb=3922, ramUsedMb=1804, ramAvailMb=2118, diskTotalGb=8.302064, diskFreeGb=6.5205493, appMb=284, cpuTempC=25.0, tempIsBattery=true, appCpuPct=35.006123)
+    model= ctx=6144 threads=5
+    pose=UA_L(p=4,r=15,y=0) UA_R(p=4,r=15,y=0) LA_L(p=25,r=0,y=0) LA_R(p=25,r=0,y=0) HEAD(p=39,r=9,y=0) HIPS(p=0,r=0,y=0) SPINE(p=19,r=0,y=0) gesture=null sleeping=true think=false clock=0
+    rigdbg=applied=19 UA_L p=1 r=5 rollEff=-84 restRoll=90 d=(1.00,0.00,-0.08) rollAxis=(0.0,0.0,1.0) q=(0.05,-0.00,0.02,-1.00) restQ=(0.71,-0.03,0.03,-0.71) || world UA_L=(0.09,1.12,0.01) LA_L=(0.11,0.92,-0.03) HAND_L=(0.13,0.74,-0.02) HEAD=(0.00,1.20,0.03) | readback UA_L localQ=(-0.05,0.00,-0.02,1.00) | dupNames=
+    rig=Model: 1.47 units tall ; bones mapped: 15/17 ;   HIPS -> DEF-Hips ;   SPINE -> DEF-Spine ;   CHEST -> DEF-Upper Chest ;   NECK -> DEF-Neck ;   HEAD -> DEF-Head ;   SH_L -> NOT FOUND ;   SH_R -> NOT FOUND ;   UA_L -> DEF-Left arm ;   UA_R -> DEF-Right arm ;   LA_L -> DEF-Left elbow ;   LA_R -> DEF-Right elbow ;   HAND_L -> DEF-Left wrist ;   HAND_R -> DEF-Right wrist ;   TH_L -> DEF-Left leg ;   TH_R -> DEF-Right leg ;   SHIN_L -> DEF-Left knee ;   SHIN_R -> DEF-Right knee ; morph meshes: 6 ;   BLINK -> 2 target(s) ;   SMILE -> 4 target(s) ;   JOY -> 6 target(s) ;   ANGRY -> 6 target(s)
+model: model.gguf  0.00 GB  
+[after-wake] phase=READY status=Готова micOn=false avatarLoaded=true avatarError=null overlay=false frames=142 avatarSteps=864 notReady=0 noSwap=0 beginFailed=721 attached=true sleeping=false
+    reply=" she creareded with s, Lily
+    stats=Stats(ramTotalMb=3922, ramUsedMb=1872, ramAvailMb=2050, diskTotalGb=8.302064, diskFreeGb=6.269104, appMb=525, cpuTempC=25.0, tempIsBattery=true, appCpuPct=32.632744)
+    model=model.gguf ctx=6144 threads=5
+    pose=UA_L(p=0,r=14,y=0) UA_R(p=0,r=14,y=0) LA_L(p=21,r=0,y=0) LA_R(p=21,r=0,y=0) HEAD(p=0,r=0,y=-2) HIPS(p=0,r=0,y=0) SPINE(p=0,r=0,y=0) gesture=null sleeping=false think=false clock=50
+    rigdbg=applied=864 UA_L p=0 r=13 rollEff=-76 restRoll=90 d=(1.00,0.00,-0.08) rollAxis=(0.0,0.0,1.0) q=(0.12,-0.00,0.04,-0.99) restQ=(0.71,-0.03,0.03,-0.71) || world UA_L=(-0.19,1.07,-0.00) LA_L=(0.13,0.93,-0.02) HAND_L=(0.00,1.32,0.06) HEAD=(0.00,0.84,-0.01) | readback UA_L localQ=(-0.12,0.00,-0.04,0.99) | dupNames=
+    rig=Model: 1.47 units tall ; bones mapped: 15/17 ;   HIPS -> DEF-Hips ;   SPINE -> DEF-Spine ;   CHEST -> DEF-Upper Chest ;   NECK -> DEF-Neck ;   HEAD -> DEF-Head ;   SH_L -> NOT FOUND ;   SH_R -> NOT FOUND ;   UA_L -> DEF-Left arm ;   UA_R -> DEF-Right arm ;   LA_L -> DEF-Left elbow ;   LA_R -> DEF-Right elbow ;   HAND_L -> DEF-Left wrist ;   HAND_R -> DEF-Right wrist ;   TH_L -> DEF-Left leg ;   TH_R -> DEF-Right leg ;   SHIN_L -> DEF-Left knee ;   SHIN_R -> DEF-Right knee ; morph meshes: 6 ;   BLINK -> 2 target(s) ;   SMILE -> 4 target(s) ;   JOY -> 6 target(s) ;   ANGRY -> 6 target(s)
+[SHOT home]
+[after-overlay] phase=READY status=Готова micOn=false avatarLoaded=true avatarError=null overlay=false frames=149 avatarSteps=875 notReady=0 noSwap=0 beginFailed=726 attached=true sleeping=false
+    reply=" she creareded with s, Lily
+    stats=Stats(ramTotalMb=3922, ramUsedMb=1868, ramAvailMb=2054, diskTotalGb=8.302064, diskFreeGb=6.2678833, appMb=525, cpuTempC=25.0, tempIsBattery=true, appCpuPct=27.027025)
+    model=model.gguf ctx=6144 threads=5
+    pose=UA_L(p=0,r=14,y=0) UA_R(p=0,r=14,y=0) LA_L(p=21,r=0,y=0) LA_R(p=21,r=0,y=0) HEAD(p=0,r=0,y=0) HIPS(p=0,r=1,y=0) SPINE(p=0,r=0,y=0) gesture=null sleeping=false think=false clock=51
+    rigdbg=applied=875 UA_L p=0 r=14 rollEff=-76 restRoll=90 d=(1.00,0.00,-0.08) rollAxis=(0.0,0.0,1.0) q=(0.12,-0.00,0.04,-0.99) restQ=(0.71,-0.03,0.03,-0.71) || world UA_L=(-0.19,1.07,-0.00) LA_L=(0.13,0.93,-0.02) HAND_L=(0.00,1.32,0.06) HEAD=(0.00,0.84,-0.01) | readback UA_L localQ=(-0.12,0.00,-0.04,0.99) | dupNames=
+    rig=Model: 1.47 units tall ; bones mapped: 15/17 ;   HIPS -> DEF-Hips ;   SPINE -> DEF-Spine ;   CHEST -> DEF-Upper Chest ;   NECK -> DEF-Neck ;   HEAD -> DEF-Head ;   SH_L -> NOT FOUND ;   SH_R -> NOT FOUND ;   UA_L -> DEF-Left arm ;   UA_R -> DEF-Right arm ;   LA_L -> DEF-Left elbow ;   LA_R -> DEF-Right elbow ;   HAND_L -> DEF-Left wrist ;   HAND_R -> DEF-Right wrist ;   TH_L -> DEF-Left leg ;   TH_R -> DEF-Right leg ;   SHIN_L -> DEF-Left knee ;   SHIN_R -> DEF-Right knee ; morph meshes: 6 ;   BLINK -> 2 target(s) ;   SMILE -> 4 target(s) ;   JOY -> 6 target(s) ;   ANGRY -> 6 target(s)
+[SHOT overlay]
+gesture heart_eyes current=heart_eyes
+[SHOT g_heart_eyes]
+gesture tears_of_joy current=tp
+[SHOT g_tears_of_joy]
+gesture dizzy current=dizzy
+[SHOT g_dizzy]
+gesture star_struck current=star_struck
+[SHOT g_star_struck]
+gesture wave current=wave
+[SHOT g_wave]
+gesture walk_right current=walk_right
+[SHOT g_walk_right]
+gesture tp current=tp
+[SHOT g_tp]
+tts 'Привет! Я Мита, ' -> 69739 samples @26990 Hz (2583 ms audio) generated in 8213 ms
+   played in 2841 ms
+tts 'Hello! I am Mita' -> 56977 samples @26939 Hz (2115 ms audio) generated in 52460 ms
+   played in 2250 ms
+mic start -> true
+[after-say] phase=THINKING status=Думаю… micOn=false avatarLoaded=true avatarError=null overlay=true frames=306 avatarSteps=1543 notReady=1 noSwap=0 beginFailed=1237 attached=true sleeping=false
+    reply="essa
+    stats=Stats(ramTotalMb=3922, ramUsedMb=2106, ramAvailMb=1816, diskTotalGb=8.302064, diskFreeGb=6.2688828, appMb=811, cpuTempC=25.0, tempIsBattery=true, appCpuPct=57.86485)
+    model=model.gguf ctx=6144 threads=5
+    pose=UA_L(p=0,r=10,y=0) UA_R(p=0,r=10,y=0) LA_L(p=14,r=0,y=0) LA_R(p=14,r=0,y=0) HEAD(p=0,r=11,y=2) HIPS(p=0,r=1,y=0) SPINE(p=0,r=0,y=0) gesture=null sleeping=false think=true clock=90
+    rigdbg=applied=1543 UA_L p=0 r=10 rollEff=-80 restRoll=90 d=(1.00,0.00,-0.08) rollAxis=(0.0,0.0,1.0) q=(0.09,-0.00,0.04,-1.00) restQ=(0.71,-0.03,0.03,-0.71) || world UA_L=(0.16,1.07,0.10) LA_L=(-0.13,0.93,-0.05) HAND_L=(0.03,1.32,-0.05) HEAD=(-0.00,0.84,0.01) | readback UA_L localQ=(-0.09,0.00,-0.04,1.00) | dupNames=
+    rig=Model: 1.47 units tall ; bones mapped: 15/17 ;   HIPS -> DEF-Hips ;   SPINE -> DEF-Spine ;   CHEST -> DEF-Upper Chest ;   NECK -> DEF-Neck ;   HEAD -> DEF-Head ;   SH_L -> NOT FOUND ;   SH_R -> NOT FOUND ;   UA_L -> DEF-Left arm ;   UA_R -> DEF-Right arm ;   LA_L -> DEF-Left elbow ;   LA_R -> DEF-Right elbow ;   HAND_L -> DEF-Left wrist ;   HAND_R -> DEF-Right wrist ;   TH_L -> DEF-Left leg ;   TH_R -> DEF-Right leg ;   SHIN_L -> DEF-Left knee ;   SHIN_R -> DEF-Right knee ; morph meshes: 6 ;   BLINK -> 2 target(s) ;   SMILE -> 4 target(s) ;   JOY -> 6 target(s) ;   ANGRY -> 6 target(s)
+[final] phase=READY status=Готова micOn=false avatarLoaded=true avatarError=null overlay=true frames=306 avatarSteps=1543 notReady=1 noSwap=0 beginFailed=1237 attached=true sleeping=false
+    reply="essa
+    stats=Stats(ramTotalMb=3922, ramUsedMb=2106, ramAvailMb=1816, diskTotalGb=8.302064, diskFreeGb=6.2688828, appMb=811, cpuTempC=25.0, tempIsBattery=true, appCpuPct=57.86485)
+    model=model.gguf ctx=6144 threads=5
+    pose=UA_L(p=0,r=10,y=0) UA_R(p=0,r=10,y=0) LA_L(p=14,r=0,y=0) LA_R(p=14,r=0,y=0) HEAD(p=0,r=11,y=2) HIPS(p=0,r=1,y=0) SPINE(p=0,r=0,y=0) gesture=null sleeping=false think=false clock=90
+    rigdbg=applied=1543 UA_L p=0 r=10 rollEff=-80 restRoll=90 d=(1.00,0.00,-0.08) rollAxis=(0.0,0.0,1.0) q=(0.09,-0.00,0.04,-1.00) restQ=(0.71,-0.03,0.03,-0.71) || world UA_L=(0.16,1.07,0.10) LA_L=(-0.13,0.93,-0.05) HAND_L=(0.03,1.32,-0.05) HEAD=(-0.00,0.84,0.01) | readback UA_L localQ=(-0.09,0.00,-0.04,1.00) | dupNames=
+    rig=Model: 1.47 units tall ; bones mapped: 15/17 ;   HIPS -> DEF-Hips ;   SPINE -> DEF-Spine ;   CHEST -> DEF-Upper Chest ;   NECK -> DEF-Neck ;   HEAD -> DEF-Head ;   SH_L -> NOT FOUND ;   SH_R -> NOT FOUND ;   UA_L -> DEF-Left arm ;   UA_R -> DEF-Right arm ;   LA_L -> DEF-Left elbow ;   LA_R -> DEF-Right elbow ;   HAND_L -> DEF-Left wrist ;   HAND_R -> DEF-Right wrist ;   TH_L -> DEF-Left leg ;   TH_R -> DEF-Right leg ;   SHIN_L -> DEF-Left knee ;   SHIN_R -> DEF-Right knee ; morph meshes: 6 ;   BLINK -> 2 target(s) ;   SMILE -> 4 target(s) ;   JOY -> 6 target(s) ;   ANGRY -> 6 target(s)
+[SHOT final]
+debug run finished

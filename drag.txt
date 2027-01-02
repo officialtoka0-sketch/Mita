@@ -1,0 +1,16 @@
+--- before drag
+  Window #7 Window{11ece1d u0 com.mita.ai}:
+    mAttrs={(-157,202)(630x928) gr=TOP START CENTER sim={adjust=pan} ty=APPLICATION_OVERLAY fmt=TRANSLUCENT
+  Window #10 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}:
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x10302fe
+  imeLayeringTarget in display# 0 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}
+  imeInputTarget in display# 0 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}
+  imeControlTarget in display# 0 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}
+--- after drag
+  Window #7 Window{11ece1d u0 com.mita.ai}:
+    mAttrs={(-157,202)(630x928) gr=TOP START CENTER sim={adjust=pan} ty=APPLICATION_OVERLAY fmt=TRANSLUCENT
+  Window #10 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}:
+    mAttrs={(0,0)(fillxfill) sim={adjust=resize} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x10302fe
+  imeLayeringTarget in display# 0 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}
+  imeInputTarget in display# 0 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}
+  imeControlTarget in display# 0 Window{30869aa u0 com.mita.ai/com.mita.ai.MainActivity}
