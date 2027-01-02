@@ -120,7 +120,7 @@ object AvatarEngine {
             asset = a
             val bb = a.boundingBox
             center = bb.center.copyOf(); half = bb.halfExtent.copyOf()
-            aspect = (half[0].coerceAtLeast(half[2]) * 2f * 1.15f) / (half[1] * 2f * 1.08f)
+            aspect = (half[0].coerceAtLeast(half[2]) * 2f * 1.15f) / (half[1] * 2f * 1.16f)
             aspect = aspect.coerceIn(0.35f, 1.2f)
             rootRest = FloatArray(16).also { e.transformManager.getTransform(e.transformManager.getInstance(a.root), it) }
             rig = AvatarRig(e, a)
@@ -151,7 +151,7 @@ object AvatarEngine {
     private fun updateCamera() {
         if (engine == null) return
         val fov = 30.0
-        val halfH = half[1] * 1.08f
+        val halfH = half[1] * 1.16f
         val halfW = half[0].coerceAtLeast(half[2]) * 1.15f
         val a = vw.toFloat() / vh.toFloat()
         // fit both height and width

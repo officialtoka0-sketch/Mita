@@ -24,6 +24,10 @@ def postprocess(path):
         if key in j:
             j[key] = [e for e in j[key] if e not in ("KHR_materials_specular", "KHR_materials_ior", "KHR_materials_sheen", "KHR_materials_clearcoat", "KHR_materials_transmission", "KHR_materials_volume", "KHR_materials_emissive_strength")]
             if not j[key]: del j[key]
+    # "KK Body": its alpha channel is a Koikatsu utility mask (it cut a black hole in the neck in Filament). Clothes hide the rest.
+    for m in j.get("materials", []):
+        if m.get("name", "").strip() == "KK Body":
+            m["alphaMode"] = "OPAQUE"; m.pop("alphaCutoff", None)
     print("postprocess: material extensions stripped", stripped)
     js = json.dumps(j, separators=(",", ":")).encode()
     js += b" " * ((4 - len(js) % 4) % 4)
